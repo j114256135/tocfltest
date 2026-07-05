@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PVQC 餐旅專業英文詞彙測驗</title>
+<style>
+  :root{
+    --ink:#14212e;--navy:#1d3d4d;--navy-2:#276073;--teal:#2a7f74;
+    --gold:#c8892b;--gold-soft:#f2ddb0;--paper:#f3f6f6;--card:#fff;--line:#e0e7e8;
+    --muted:#657079;--text:#182430;--ok:#1f9d68;--ok-soft:#e3f5ec;--bad:#d6544e;--bad-soft:#fbe7e6;--warn:#e08a2b;
+    --shadow:0 10px 30px -12px rgba(20,33,46,.28);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:var(--font);color:var(--text);
+    background:radial-gradient(1100px 480px at 82% -10%,rgba(200,137,43,.12),transparent 60%),linear-gradient(180deg,#eaf0f0,#f3f6f6);
+    -webkit-font-smoothing:antialiased;overscroll-behavior:none;}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;}
+  .screen{flex:1;display:none;flex-direction:column;padding:20px 18px 28px;animation:fade .35s ease;}
+  .screen.active{display:flex;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .btn{border:0;border-radius:14px;padding:15px 18px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;transition:transform .08s,box-shadow .2s,background .2s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;box-shadow:var(--shadow);}
+  .btn-gold{background:linear-gradient(135deg,#dba33a,var(--gold));color:#3a2a05;box-shadow:0 8px 22px -10px rgba(200,137,43,.7);}
+  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);box-shadow:none;}
+  .btn-lg{padding:17px;font-size:17px;}
+  .btn:disabled{opacity:.45;pointer-events:none;}
+  input[type=text],input[type=password]{width:100%;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-family:inherit;background:#fff;color:var(--text);}
+  input:focus{outline:none;border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(39,96,115,.14);}
+  .label{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px 2px;}
+  .brand{margin:26px 0 20px;text-align:center;}
+  .seal{width:88px;height:88px;margin:0 auto 16px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#fbedcf,var(--gold) 70%,#a06b17);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 30px -10px rgba(200,137,43,.6),inset 0 0 0 4px rgba(255,255,255,.35),inset 0 0 0 7px rgba(160,107,23,.35);position:relative;}
+  .seal b{font-size:27px;font-weight:900;color:#4a3208;letter-spacing:-1px;}
+  .seal::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed rgba(200,137,43,.5);}
+  .brand h1{font-size:23px;margin:0;font-weight:900;letter-spacing:-.5px;color:var(--ink);}
+  .brand .en{font-size:11.5px;letter-spacing:.26em;color:var(--gold);font-weight:800;margin-top:8px;text-transform:uppercase;}
+  .brand p{color:var(--muted);font-size:13px;margin:11px 4px 0;line-height:1.6;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);}
+  .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:18px 0;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .hello{font-size:20px;font-weight:900;color:var(--ink);}
+  .hello span{color:var(--gold);}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px;}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;color:var(--navy);cursor:pointer;}
+  .progress-summary{margin:16px 0 8px;background:linear-gradient(135deg,var(--ink),var(--navy));color:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .progress-summary::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(200,137,43,.35),transparent 70%);}
+  .ps-top{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1;}
+  .ps-num{font-size:34px;font-weight:900;line-height:1;}
+  .ps-num small{font-size:15px;opacity:.7;font-weight:700;}
+  .ps-label{font-size:12.5px;opacity:.85;}
+  .ps-cert{margin-top:14px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;position:relative;z-index:1;}
+  .cert-chip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;}
+  .sec-title{font-size:13px;font-weight:900;color:var(--muted);letter-spacing:.05em;margin:22px 2px 12px;text-transform:uppercase;}
+  .tests{display:flex;flex-direction:column;gap:12px;}
+  .test-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .08s;box-shadow:0 4px 14px -10px rgba(20,33,46,.2);}
+  .test-card:active{transform:scale(.985);}
+  .test-card .idx{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;}
+  .test-card .info{flex:1;min-width:0;}
+  .test-card .info .t{font-weight:800;font-size:15.5px;color:var(--ink);}
+  .test-card .info .d{font-size:12px;color:var(--muted);margin-top:3px;}
+  .test-card .info .meta{font-size:11px;color:var(--gold);font-weight:800;margin-top:4px;}
+  .test-card .status{font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px;flex:none;white-space:nowrap;}
+  .st-none{background:#eef1f6;color:var(--muted);}
+  .st-pass{background:var(--ok-soft);color:var(--ok);}
+  .st-fail{background:var(--bad-soft);color:var(--bad);}
+  .prep{align-items:center;justify-content:center;text-align:center;}
+  .prep .icon{width:78px;height:78px;border-radius:22px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;font-size:33px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:var(--shadow);}
+  .prep h2{font-size:23px;margin:0 0 4px;font-weight:900;color:var(--ink);}
+  .prep .en2{font-size:12px;color:var(--gold);letter-spacing:.16em;font-weight:800;text-transform:uppercase;margin-bottom:18px;}
+  .rules{width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 4px;margin-bottom:18px;text-align:left;box-shadow:var(--shadow);}
+  .rule{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center;}
+  .rule:last-child{border-bottom:0;}
+  .rule .rn{width:26px;height:26px;flex:none;border-radius:8px;background:var(--gold-soft);color:#815a0e;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;}
+  .rule b{color:var(--ink);}
+  #screen-test{padding:0;}
+  .exam-head{padding:14px 18px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+  .exam-head-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:10px;}
+  .qcount b{color:var(--ink);font-size:16px;}
+  .timer{display:flex;align-items:center;gap:7px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;font-size:16px;}
+  .timer .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);}
+  .timer.low{color:var(--bad);}
+  .timer.low .dot{background:var(--bad);animation:pulse .8s infinite;}
+  @keyframes pulse{50%{opacity:.3}}
+  .pbar{height:6px;border-radius:999px;background:#e6ecec;overflow:hidden;}
+  .pbar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy),var(--gold));transition:width .3s;}
+  .exam-body{flex:1;padding:22px 18px 24px;display:flex;flex-direction:column;}
+  .q-type{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;}
+  .q-prompt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:var(--shadow);margin-bottom:18px;}
+  .q-prompt .zh{font-size:26px;font-weight:900;color:var(--ink);line-height:1.4;}
+  .q-prompt .en-word{font-size:30px;font-weight:800;color:var(--ink);}
+  .q-prompt .hint{font-size:13px;color:var(--muted);margin-top:8px;}
+  .audio-btn{width:92px;height:92px;margin:4px auto;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:0;font-size:37px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .1s;}
+  .audio-btn:active{transform:scale(.94);}
+  .audio-btn.playing{animation:ring 1s ease infinite;}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(39,96,115,.5)}100%{box-shadow:0 0 0 22px rgba(39,96,115,0)}}
+  .replay{font-size:13px;color:var(--navy);font-weight:800;text-align:center;background:none;border:0;cursor:pointer;padding:8px;width:100%;}
+  .options{display:flex;flex-direction:column;gap:11px;margin-top:16px;}
+  .opt{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;gap:13px;transition:transform .08s,border-color .15s,background .15s;color:var(--text);}
+  .opt:active{transform:scale(.99);}
+  .opt.selected{border-color:var(--navy-2);background:#eef5f6;box-shadow:0 0 0 3px rgba(39,96,115,.13);}
+  .opt .key{width:28px;height:28px;flex:none;border-radius:8px;background:#eef1f6;color:var(--navy);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .opt.selected .key{background:var(--navy);color:#fff;}
+  .opt.mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;}
+  .opt .playico{font-size:22px;}
+  .opt .lbl{color:var(--muted);font-weight:800;}
+  .opt.selected .lbl{color:var(--navy);}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft);}
+  .opt.correct .key{background:var(--ok);color:#fff;}
+  .opt.correct .lbl{color:var(--ok);}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft);}
+  .opt.wrong .key{background:var(--bad);color:#fff;}
+  .opt.wrong .lbl{color:var(--bad);}
+  .opt .mark{margin-left:auto;font-weight:900;font-size:18px;}
+  .opt.correct .mark{color:var(--ok);}
+  .opt.wrong .mark{color:var(--bad);}
+  .feedback{margin-top:16px;padding:13px 16px;border-radius:14px;font-weight:800;font-size:15px;text-align:center;line-height:1.5;}
+  .feedback.ok{background:var(--ok-soft);color:var(--ok);}
+  .feedback.no{background:var(--bad-soft);color:var(--bad);}
+  .spell-input{margin-top:16px;}
+  .spell-input input{text-align:center;font-size:22px;font-weight:800;letter-spacing:.04em;padding:18px;text-transform:lowercase;}
+  .exam-foot{padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);}
+  .cheat-overlay{position:fixed;inset:0;background:rgba(20,33,46,.97);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;color:#fff;}
+  .cheat-overlay.show{display:flex;animation:fade .2s;}
+  .cheat-overlay .ci{font-size:60px;margin-bottom:16px;}
+  .cheat-overlay h3{font-size:22px;margin:0 0 10px;font-weight:900;}
+  .cheat-overlay p{color:#c4d0d4;font-size:14.5px;line-height:1.7;margin:0 0 6px;}
+  .cheat-overlay .count{color:var(--gold);font-weight:900;}
+  .cheat-overlay .btn{max-width:280px;margin-top:22px;}
+  .modal-overlay{position:fixed;inset:0;background:rgba(20,33,46,.6);z-index:150;display:none;align-items:center;justify-content:center;padding:24px;}
+  .modal-overlay.show{display:flex;animation:fade .2s;}
+  .modal{background:#fff;border-radius:20px;padding:24px 22px;width:100%;max-width:360px;box-shadow:var(--shadow);text-align:center;}
+  .modal .mi{font-size:40px;margin-bottom:4px;}
+  .modal h3{margin:0 0 6px;font-size:20px;font-weight:900;color:var(--ink);}
+  .modal p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.6;}
+  .modal input{margin-bottom:6px;}
+  .modal-err{color:var(--bad);font-size:13px;font-weight:700;min-height:18px;margin-bottom:6px;}
+  .modal .btn{margin-top:8px;}
+  .result-hero{text-align:center;padding:14px 0 8px;}
+  .ring{width:170px;height:170px;margin:0 auto 6px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .rc{font-size:44px;font-weight:900;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring .rc small{font-size:13px;font-weight:800;color:var(--muted);margin-top:2px;}
+  .verdict{font-size:24px;font-weight:900;margin-top:6px;}
+  .verdict.pass{color:var(--ok);}.verdict.fail{color:var(--bad);}
+  .verdict-sub{color:var(--muted);font-size:13.5px;margin-top:4px;}
+  .stat-row{display:flex;gap:10px;margin:18px 0;}
+  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center;box-shadow:0 4px 14px -10px rgba(20,33,46,.2);}
+  .stat .n{font-size:22px;font-weight:900;color:var(--ink);}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:700;}
+  .review-title{font-size:13px;font-weight:900;color:var(--muted);letter-spacing:.05em;margin:12px 2px 10px;text-transform:uppercase;}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;gap:12px;align-items:flex-start;}
+  .rev .rmark{width:26px;height:26px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff;}
+  .rev.ok .rmark{background:var(--ok);}.rev.no .rmark{background:var(--bad);}
+  .rev .rq{font-size:14px;font-weight:800;color:var(--ink);}
+  .rev .ra{font-size:12.5px;margin-top:3px;color:var(--muted);line-height:1.5;}
+  .rev .ra .good{color:var(--ok);font-weight:800;}
+  .rev .ra .bad{color:var(--bad);font-weight:800;text-decoration:line-through;}
+  .t-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .t-head h2{font-size:21px;margin:0;font-weight:900;color:var(--ink);}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px;}
+  .tstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 10px;text-align:center;box-shadow:0 4px 14px -10px rgba(20,33,46,.2);}
+  .tstat .n{font-size:22px;font-weight:900;color:var(--navy);}
+  .tstat .l{font-size:11px;color:var(--muted);margin-top:2px;font-weight:700;}
+  .filter-label{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.05em;margin:12px 2px 0;text-transform:uppercase;}
+  .filter{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;margin:0 -2px;}
+  .filter::-webkit-scrollbar{display:none;}
+  .chip{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;flex:none;}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .grade-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .grow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 4px 14px -10px rgba(20,33,46,.2);}
+  .grow-top{display:flex;justify-content:space-between;align-items:center;}
+  .grow .name{font-weight:900;font-size:15.5px;color:var(--ink);}
+  .grow .test{font-size:12px;color:var(--muted);margin-top:2px;}
+  .grow .score{font-size:20px;font-weight:900;}
+  .grow .score.pass{color:var(--ok);}.grow .score.fail{color:var(--bad);}
+  .grow-meta{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;}
+  .tag{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#eef1f6;color:var(--muted);}
+  .tag.cls{background:#e7f0f2;color:var(--navy-2);}
+  .tag.warn{background:var(--bad-soft);color:var(--bad);}
+  .empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;}
+  .empty .ei{font-size:44px;margin-bottom:12px;opacity:.5;}
+  .foot-note{text-align:center;color:var(--muted);font-size:11px;margin-top:20px;line-height:1.6;}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;transition:.3s;z-index:200;box-shadow:var(--shadow);pointer-events:none;max-width:90%;text-align:center;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="screen active" id="screen-login">
+    <div class="brand">
+      <div class="seal"><b>PVQC</b></div>
+      <h1>餐旅專業英文詞彙認證</h1>
+      <div class="en">Hospitality Vocabulary Credential</div>
+      <p>正式線上測驗系統 · 六大測驗 · 每測驗 100 題<br>詞庫共 674 字 · 各測驗達 70 分為及格</p>
+    </div>
+    <div class="card">
+      <div class="label">班級</div>
+      <input type="text" id="classInput" placeholder="如：餐飲二甲" autocomplete="off" maxlength="20">
+      <div style="height:12px"></div>
+      <div class="label">姓名</div>
+      <input type="text" id="nameInput" placeholder="請輸入你的姓名（如：王小明）" autocomplete="off" maxlength="20">
+      <div style="height:14px"></div>
+      <button class="btn btn-primary btn-lg" id="btnStudentLogin">進入測驗</button>
+      <div class="divider">或</div>
+      <button class="btn btn-ghost" id="btnTeacherLogin">老師後台登入</button>
+    </div>
+    <div class="foot-note">登入即代表你同意遵守考場規範，<br>測驗期間切換視窗或離開頁面將被系統記錄。</div>
+  </section>
+
+  <section class="screen" id="screen-dash">
+    <div class="topbar">
+      <div><div class="hello">你好，<span id="dashName">同學</span></div><div class="sub" id="dashSub">選擇一項測驗開始作答</div></div>
+      <div class="pill" id="btnLogout">登出</div>
+    </div>
+    <div class="progress-summary">
+      <div class="ps-top">
+        <div><div class="ps-num"><span id="passedCount">0</span><small> / 6</small></div><div class="ps-label">已通過測驗</div></div>
+        <div style="text-align:right"><div class="ps-num" id="bestAvg">—</div><div class="ps-label">最佳平均分</div></div>
+      </div>
+      <div class="ps-cert">目前認證狀態：<span class="cert-chip" id="certChip">尚未取得</span></div>
+    </div>
+    <div class="sec-title">六大測驗（每項 100 題 · 滿分 100）</div>
+    <div class="tests" id="testList"></div>
+    <div class="foot-note">六項測驗全部達 70 分以上即取得完整餐旅英文認證。</div>
+  </section>
+
+  <section class="screen prep" id="screen-prep">
+    <div class="icon" id="prepIcon">✍️</div>
+    <h2 id="prepTitle">看中文拼英文</h2>
+    <div class="en2" id="prepEn">SPELLING</div>
+    <div class="rules">
+      <div class="rule"><div class="rn">1</div><div>共 <b>100 題</b>，滿分 <b>100 分</b>，及格需 <b>70 分</b></div></div>
+      <div class="rule"><div class="rn">2</div><div>整份測驗限時 <b id="prepTime">10 分鐘</b>，時間到自動繳交</div></div>
+      <div class="rule"><div class="rn">3</div><div>作答期間將進入<b>全螢幕模式</b></div></div>
+      <div class="rule"><div class="rn">4</div><div>禁止切換視窗或離開頁面，違規<b>記錄並警告</b>，累計 3 次自動繳交</div></div>
+      <div class="rule"><div class="rn">5</div><div>每題作答後會<b>顯示正確答案</b>，由你按「下一題」前進；全部完成後公布總成績</div></div>
+    </div>
+    <button class="btn btn-gold btn-lg" id="btnStartExam">開始測驗</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" id="btnBackDash">返回</button>
+  </section>
+
+  <section class="screen" id="screen-test">
+    <div class="exam-head">
+      <div class="exam-head-top">
+        <div class="qcount">第 <b id="qNow">1</b> / <span id="qTotal">100</span> 題</div>
+        <div class="timer" id="timer"><span class="dot"></span><span id="timeText">10:00</span></div>
+      </div>
+      <div class="pbar"><i id="pbarFill" style="width:1%"></i></div>
+    </div>
+    <div class="exam-body">
+      <div class="q-type" id="qType">看中文拼英文</div>
+      <div id="qArea"></div>
+    </div>
+    <div class="exam-foot" id="examFoot"><button class="btn btn-primary btn-lg" id="btnNext" disabled>下一題</button></div>
+  </section>
+
+  <section class="screen" id="screen-result">
+    <div class="result-hero">
+      <div class="ring">
+        <svg width="170" height="170">
+          <circle cx="85" cy="85" r="72" fill="none" stroke="#e6ecec" stroke-width="14"/>
+          <circle id="ringProg" cx="85" cy="85" r="72" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="452"/>
+        </svg>
+        <div class="rc"><span id="resScore">0</span><small>分 / 100</small></div>
+      </div>
+      <div class="verdict" id="resVerdict">—</div>
+      <div class="verdict-sub" id="resVerdictSub"></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="n" id="resCorrect">0</div><div class="l">答對題數</div></div>
+      <div class="stat"><div class="n" id="resWrong">0</div><div class="l">答錯題數</div></div>
+      <div class="stat"><div class="n" id="resViol">0</div><div class="l">違規次數</div></div>
+    </div>
+    <div class="review-title">作答檢討（共 100 題）</div>
+    <div id="reviewList"></div>
+    <div style="height:14px"></div>
+    <button class="btn btn-primary btn-lg" id="btnResultDash">返回主選單</button>
+  </section>
+
+  <section class="screen" id="screen-teacher">
+    <div class="t-head"><h2>成績管理後台</h2><div class="pill" id="btnTeacherLogout">登出</div></div>
+    <div class="stat-grid">
+      <div class="tstat"><div class="n" id="tTotal">0</div><div class="l">總測驗次數</div></div>
+      <div class="tstat"><div class="n" id="tStudents">0</div><div class="l">學生人數</div></div>
+      <div class="tstat"><div class="n" id="tPassRate">0%</div><div class="l">及格率</div></div>
+    </div>
+    <div class="filter-label">依班級篩選</div>
+    <div class="filter" id="classFilter"></div>
+    <div class="filter-label">依測驗篩選</div>
+    <div class="filter" id="testFilter"></div>
+    <div class="grade-list" id="gradeList"></div>
+    <div style="height:16px"></div>
+    <button class="btn btn-ghost" id="btnRefresh">重新整理成績</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" id="btnClearAll" style="color:var(--bad);border-color:var(--bad-soft)">清除所有成績紀錄</button>
+    <div class="foot-note">成績即時同步，所有學生在此系統的測驗結果皆會顯示於此。</div>
+  </section>
+
+  <div class="cheat-overlay" id="cheatOverlay">
+    <div class="ci">⚠️</div>
+    <h3>偵測到離開測驗畫面</h3>
+    <p>考試期間請勿切換視窗、跳出應用程式或滑走頁面。</p>
+    <p>此行為已被系統記錄，違規次數：<span class="count" id="cheatCount">1</span> 次</p>
+    <p style="font-size:13px;opacity:.8;margin-top:8px">累計 3 次違規將自動結束並繳交測驗。</p>
+    <button class="btn btn-gold" id="btnResume">返回繼續作答</button>
+  </div>
+
+  <div class="modal-overlay" id="pwModal">
+    <div class="modal">
+      <div class="mi">🔐</div><h3>老師後台登入</h3><p>請輸入老師密碼</p>
+      <input type="password" id="pwInput" placeholder="密碼" autocomplete="off">
+      <div class="modal-err" id="pwError"></div>
+      <button class="btn btn-primary" id="pwSubmit">登入</button>
+      <button class="btn btn-ghost" id="pwCancel">取消</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <div class="mi">⚠️</div><h3 id="confirmTitle">確認</h3><p id="confirmMsg"></p>
+      <button class="btn btn-primary" id="confirmYes" style="background:linear-gradient(135deg,#d6544e,#c23f39)">確定清除</button>
+      <button class="btn btn-ghost" id="confirmNo">取消</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WORDS = [{"en": "7-up", "zh": "俗稱七喜的無色汽水，帶甜味", "ph": "/ˈʌp/"}, {"en": "a la carte", "zh": "單點;(依菜單) 點菜", "ph": "/ə ˈlɑ ˈkɑrt/"}, {"en": "a slice of", "zh": "一片;一塊", "ph": "/ə ˈslaɪs ˈʌv/"}, {"en": "add cheese", "zh": "加起司", "ph": "/ˈæd ˈtʃiz/"}, {"en": "alcohol", "zh": "含酒精的飲料;酒精", "ph": "/ˈælkəˌhɑl/"}, {"en": "alcoholic", "zh": "含酒精的;酒精中毒的;嗜酒者", "ph": "/ˌælkəˈhɑlɪk/"}, {"en": "American breakfast", "zh": "美式早餐", "ph": "/əˈmɛrəkən ˈbrɛkfəst/"}, {"en": "anchovy", "zh": "鯷魚(一種海水魚類)", "ph": "/æˈntʃovi/"}, {"en": "apologize", "zh": "道歉", "ph": "/əˈpɑləˌdʒaɪz/"}, {"en": "appetizer", "zh": "開胃前菜", "ph": "/ˈæpəˌtaɪzɚ/"}, {"en": "apple", "zh": "蘋果", "ph": "/ˈæpəl/"}, {"en": "apple fritters", "zh": "炸蘋果圈", "ph": null}, {"en": "apple pie", "zh": "蘋果派", "ph": "/ˈæpəl ˈpaɪ/"}, {"en": "appliance", "zh": "家具用品;器具;設備", "ph": "/əˈplaɪəns/"}, {"en": "apricot", "zh": "杏桃", "ph": "/ˈeprəˌkɑt/"}, {"en": "artichoke", "zh": "朝鮮薊", "ph": "/ˈɑrtəˌtʃok/"}, {"en": "ashtray", "zh": "煙灰缸", "ph": "/ˈæˌʃtre/"}, {"en": "asparagus", "zh": "蘆筍", "ph": "/əˈspɛrəɡəs/"}, {"en": "Assam tea", "zh": "阿薩姆紅茶", "ph": "/ˌɑˈsɑm ˈti/"}, {"en": "available", "zh": "有空的;可得到的;可用的", "ph": "/əˈveləbəl/"}, {"en": "avocado", "zh": "酪梨", "ph": "/ˌævəˈkɑdo/"}, {"en": "awful", "zh": "極糟糕的;可怕的", "ph": "/ˈɑfəl/"}, {"en": "bacon", "zh": "培根", "ph": "/ˈbekən/"}, {"en": "bagel", "zh": "培果;麵包圈", "ph": "/ˈbeɡəl/"}, {"en": "baked potato", "zh": "烤馬鈴薯", "ph": "/ˈbekt pəˈteˌto/"}, {"en": "baking powder", "zh": "發粉;焙粉", "ph": "/ˈbekɪŋ ˈpaʊdɚ/"}, {"en": "bamboo shoot", "zh": "筍", "ph": "/bæˈmbu ˈʃut/"}, {"en": "banana", "zh": "香蕉", "ph": "/bəˈnænə/"}, {"en": "bar spoon", "zh": "吧匙,即調酒匙", "ph": "/ˈbɑr ˈspun/"}, {"en": "barley", "zh": "大麥;小薏仁", "ph": "/ˈbɑrli/"}, {"en": "bartender", "zh": "飲務員;酒保;調酒師,負責吧檯操作", "ph": "/ˈbɑˌrtɛndɚ/"}, {"en": "basil", "zh": "羅勒;九層塔", "ph": "/ˈbæzəl/"}, {"en": "baste", "zh": "在肉上塗油燒烤", "ph": "/ˈbest/"}, {"en": "bay leaf", "zh": "月桂菜", "ph": "/ˈbe ˈlif/"}, {"en": "BBQ ranch burger", "zh": "烤肉鄉村漢堡", "ph": "/ˈbibiˌkju ˈræntʃ ˈbɝɡɚ/"}, {"en": "be made from", "zh": "用…製造(做成的) ;由…製成", "ph": "/ˈbi ˈmed ˈfrʌm/"}, {"en": "bean", "zh": "豆子;蠶豆;少量", "ph": "/ˈbin/"}, {"en": "Bearnaise sauce", "zh": "貝爾尼司醬", "ph": null}, {"en": "Beaujolais", "zh": "薄酒萊酒", "ph": "/ˈbodʒoˌle/"}, {"en": "beef", "zh": "牛肉", "ph": "/ˈbif/"}, {"en": "beef noodle soup", "zh": "牛肉湯", "ph": "/ˈbif ˈnudəl ˈsup/"}, {"en": "beef noodles", "zh": "牛肉(湯)麵", "ph": "/ˈbif ˈnudəlz/"}, {"en": "beer", "zh": "啤酒", "ph": "/ˈbɪr/"}, {"en": "beet", "zh": "甜菜", "ph": "/ˈbit/"}, {"en": "best value", "zh": "最佳選擇;最超值", "ph": "/ˈbɛst ˈvælju/"}, {"en": "beverage", "zh": "飲料", "ph": "/ˈbɛvɚɪdʒ/"}, {"en": "big mouth burger", "zh": "大嘴漢堡", "ph": "/ˈbɪɡ ˈmaʊθ ˈbɝɡɚ/"}, {"en": "bill", "zh": "帳單;紙鈔;匯票", "ph": "/ˈbɪl/"}, {"en": "biscuit", "zh": "比司吉;英式餅乾", "ph": "/ˈbɪskət/"}, {"en": "bitter", "zh": "苦的;苦精", "ph": "/ˈbɪtɚ/"}, {"en": "black bean", "zh": "黑豆", "ph": "/ˈblæk ˈbin/"}, {"en": "black coffee", "zh": "黑咖啡(不加糖)", "ph": "/ˈblæk ˈkɑfi/"}, {"en": "black tea", "zh": "紅茶", "ph": "/ˈblæk ˈti/"}, {"en": "blanch", "zh": "用熱水燙過；川燙(以便使食材去皮或變白)", "ph": "/ˈblæntʃ/"}, {"en": "blanching", "zh": "殺菁;氽燙", "ph": null}, {"en": "bland", "zh": "清淡的;平淡無味的", "ph": "/ˈblænd/"}, {"en": "blender", "zh": "電動果汁機;攪拌機", "ph": "/ˈblɛndɚ/"}, {"en": "blood orange", "zh": "紅橙", "ph": "/ˈblʌd ˈɔrəndʒ/"}, {"en": "blue cheese", "zh": "藍紋乳酪", "ph": "/ˈblu ˈtʃiz/"}, {"en": "blueberry", "zh": "藍莓", "ph": "/ˈbluˌbɛri/"}, {"en": "boil", "zh": "煮沸;沸騰", "ph": "/ˈbɔɪl/"}, {"en": "boiled egg", "zh": "帶殼水煮蛋", "ph": "/ˈbɔɪld ˈɛɡ/"}, {"en": "bone china", "zh": "骨瓷,標示於器皿背面", "ph": "/ˈbon ˈtʃaɪnə/"}, {"en": "bottle opener", "zh": "開瓶器", "ph": "/ˈbɑtəl ˈopənɚ/"}, {"en": "bowl", "zh": "碗", "ph": "/ˈbol/"}, {"en": "braising", "zh": "燉煮;以文火燉煮;燴", "ph": null}, {"en": "brandy", "zh": "白蘭地", "ph": "/ˈbrændi/"}, {"en": "bread", "zh": "麵包", "ph": "/ˈbrɛd/"}, {"en": "bread flour", "zh": "高筋麵粉", "ph": "/ˈbrɛd ˈflaʊɚ/"}, {"en": "bread maker", "zh": "麵包機", "ph": "/ˈbrɛd ˈmekɚ/"}, {"en": "bread plate", "zh": "麵包盤", "ph": "/ˈbrɛd ˈplet/"}, {"en": "brew", "zh": "煮;釀造;泡", "ph": "/ˈbru/"}, {"en": "broccoli", "zh": "青花菜;花椰菜", "ph": "/ˈbrɑkəli/"}, {"en": "broil", "zh": "烤;炙;燒烤", "ph": "/ˈbrɔɪl/"}, {"en": "broiling", "zh": "燒烤;炙燒的", "ph": "/ˈbrɔɪlɪŋ/"}, {"en": "brunch", "zh": "早午餐", "ph": "/ˈbrʌntʃ/"}, {"en": "bulb", "zh": "球莖;燈泡", "ph": "/ˈbʌlb/"}, {"en": "burnt", "zh": "烤焦的", "ph": "/ˈbɝnt/"}, {"en": "butter", "zh": "奶油，通常是由牛乳內抽出油脂精製而成", "ph": "/ˈbʌtɚ/"}, {"en": "butter knife", "zh": "奶油刀", "ph": "/ˈbʌtɚ ˈnaɪf/"}, {"en": "cabbage", "zh": "高麗菜;包心菜;甘藍菜", "ph": "/ˈkæbədʒ/"}, {"en": "Caesar salad", "zh": "凱薩沙拉", "ph": "/ˈsizɚ ˈsæləd/"}, {"en": "caffeine", "zh": "咖啡因", "ph": "/kæˈfin/"}, {"en": "cake", "zh": "蛋糕", "ph": "/ˈkek/"}, {"en": "cake flour", "zh": "低筋麵粉", "ph": "/ˈkek ˈflaʊɚ/"}, {"en": "Camembert cheese", "zh": "卡門貝爾乳酪", "ph": "/ˈkæməmbɛr ˈtʃiz/"}, {"en": "can opener", "zh": "開罐器", "ph": "/ˈkæn ˈopənɚ/"}, {"en": "candy bar", "zh": "糖果棒;巧克力棒", "ph": "/ˈkændi ˈbɑr/"}, {"en": "caper", "zh": "酸豆", "ph": "/ˈkepɚ/"}, {"en": "carafe", "zh": "公杯;玻璃水瓶", "ph": "/kəˈræf/"}, {"en": "caraway seed", "zh": "葛縷子籽，一種香辛料，主史功能為矯臭及賦香", "ph": "/ˈkærəˌwe ˈsid/"}, {"en": "carrot", "zh": "胡蘿蔔", "ph": "/ˈkærət/"}, {"en": "cashier", "zh": "收銀台;出納員;收銀員", "ph": "/kæˈʃɪr/"}, {"en": "cauliflower", "zh": "白花椰菜", "ph": "/ˈkɑləˌflaʊɚ/"}, {"en": "caviar", "zh": "魚子醬", "ph": "/ˈkæviˌɑr/"}, {"en": "celery", "zh": "西芹菜", "ph": "/ˈsɛlɚi/"}, {"en": "cereal (", "zh": "早餐)麥片;穀類(加工)食物", "ph": "/ˈsɪriəl/"}, {"en": "champagne", "zh": "香檳", "ph": "/ʃæˈmpen/"}, {"en": "char", "zh": "燒焦", "ph": "/ˈtʃɑr/"}, {"en": "cheddar cheese", "zh": "切達起司;巧達乳酪", "ph": "/ˈtʃɛdɚ ˈtʃiz/"}, {"en": "cheese", "zh": "乳酪;乾酪;起司", "ph": "/ˈtʃiz/"}, {"en": "cheeseburger", "zh": "起司漢堡", "ph": "/ˈtʃizbɚɡɚ/"}, {"en": "cheesecake", "zh": "起司蛋糕", "ph": "/ˈtʃiˌzkek/"}, {"en": "chef", "zh": "廚師;主廚", "ph": "/ˈʃɛf/"}, {"en": "chef's fork", "zh": "肉叉;廚叉", "ph": "/ˈʃɛfs ˈfɔrk/"}, {"en": "chef's knife", "zh": "廚刀", "ph": "/ˈʃɛfs ˈnaɪf/"}, {"en": "chef's salad served with vinaigrette", "zh": "主廚沙拉佐油醋醬", "ph": null}, {"en": "cherry", "zh": "櫻桃", "ph": "/ˈtʃɛri/"}, {"en": "chicken", "zh": "雞肉", "ph": "/ˈtʃɪkən/"}, {"en": "chicken breast Florentine style with risi bisi", "zh": "佛羅倫斯雞胸附青豆飯", "ph": null}, {"en": "chicken nugget", "zh": "雞塊", "ph": "/ˈtʃɪkən ˈnʌɡɪt/"}, {"en": "chili", "zh": "辣椒;紅番椒", "ph": "/ˈtʃɪli/"}, {"en": "chili sauce", "zh": "辣椒醬", "ph": "/ˈtʃɪli ˈsɔs/"}, {"en": "Chinese", "zh": "中式的", "ph": "/tʃaɪˈniz/"}, {"en": "chinese culinary art", "zh": "中餐廚藝", "ph": "/tʃaɪˈniz ˈkjulɪˌnɛri ˈɑrt/"}, {"en": "chip", "zh": "洋芋片", "ph": "/ˈtʃɪp/"}, {"en": "chive", "zh": "蝦夷蔥;青蔥;韭菜", "ph": null}, {"en": "chocolate", "zh": "巧克力", "ph": "/ˈtʃɔklət/"}, {"en": "chocolate bar", "zh": "巧克力棒", "ph": "/ˈtʃɔklət ˈbɑr/"}, {"en": "cholesterol", "zh": "膽固醇", "ph": "/kəˈlɛstɚˌɔl/"}, {"en": "chop", "zh": "塊狀;切;剁", "ph": "/ˈtʃɑp/"}, {"en": "chopping board", "zh": "砧板", "ph": "/ˈtʃɑpɪŋ ˈbɔrd/"}, {"en": "chopstick", "zh": "筷子", "ph": "/ˈtʃɑˌpstɪk/"}, {"en": "chowder", "zh": "巧達湯，源自法國的名湯，是一種海鮮雜燴濃湯", "ph": "/ˈtʃaʊdɚ/"}, {"en": "cinnamon", "zh": "肉桂;肉桂粉", "ph": "/ˈsɪnəmən/"}, {"en": "cinnamon powder", "zh": "肉桂粉", "ph": "/ˈsɪnəmən ˈpaʊdɚ/"}, {"en": "clam", "zh": "蛤蜊", "ph": "/ˈklæm/"}, {"en": "clam chowder", "zh": "蛤蜊巧達濃湯", "ph": "/ˈklæm ˈtʃaʊdɚ/"}, {"en": "clarified butter", "zh": "澄清奶油", "ph": "/ˈklɛrəˌfaɪd ˈbʌtɚ/"}, {"en": "clay oven roll", "zh": "燒餅", "ph": "/ˈkle ˈʌvən ˈrol/"}, {"en": "clear soup", "zh": "清湯", "ph": "/ˈklɪr ˈsup/"}, {"en": "clementine", "zh": "小柑橘", "ph": "/ˈklɛməˌntaɪn/"}, {"en": "clove", "zh": "丁香", "ph": "/ˈklov/"}, {"en": "club sandwich with French fries", "zh": "總匯三明治附炸薯條", "ph": "/ˈklʌb ˈsændwɪtʃ ˈwɪð ˈfrɛntʃ ˈfraɪz/"}, {"en": "cocktail", "zh": "雞尾酒；葡萄酒或烈酒為基酒，加入果汁、苦味汁等調味。", "ph": "/ˈkɑˌktel/"}, {"en": "cocktail glass", "zh": "雞尾酒杯", "ph": "/ˈkɑˌktel ˈɡlæs/"}, {"en": "cocktail party", "zh": "雞尾酒會", "ph": "/ˈkɑˌktel ˈpɑrti/"}, {"en": "coffee", "zh": "咖啡", "ph": "/ˈkɑfi/"}, {"en": "coffee bean", "zh": "咖啡豆", "ph": "/ˈkɑfi ˈbin/"}, {"en": "coffeemaker", "zh": "咖啡機", "ph": null}, {"en": "coke", "zh": "可樂", "ph": "/ˈkok/"}, {"en": "Coke Zero", "zh": "零卡可樂", "ph": "/ˈkok ˈzɪro/"}, {"en": "cola", "zh": "可樂，屬於無酒精碳酸飲料", "ph": "/ˈkolə/"}, {"en": "cole slaw", "zh": "高麗菜絲沙拉", "ph": "/ˈkol ˈslɔ/"}, {"en": "Collins glass", "zh": "可林杯", "ph": "/ˈkɑlɪnz ˈɡlæs/"}, {"en": "congee", "zh": "米粥;稀飯", "ph": null}, {"en": "consomme", "zh": "清燉肉湯;澄清湯，是用清湯烹調而成", "ph": null}, {"en": "continental", "zh": "歐陸式;歐式", "ph": "/ˌkɑntəˈnɛntəl/"}, {"en": "continental breakfast", "zh": "歐陸式早餐;歐式早餐", "ph": "/ˌkɑntəˈnɛntəl ˈbrɛkfəst/"}, {"en": "cookie", "zh": "餅乾", "ph": "/ˈkʊki/"}, {"en": "cooking", "zh": "烹調法", "ph": "/ˈkʊkɪŋ/"}, {"en": "cooking method", "zh": "烹調方法", "ph": "/ˈkʊkɪŋ ˈmɛθəd/"}, {"en": "core", "zh": "核", "ph": "/ˈkɔr/"}, {"en": "corkscrew", "zh": "開瓶器;(螺旋狀的)開酒器;拔塞鑽", "ph": "/ˈkɔˌrkskru/"}, {"en": "corn", "zh": "玉米", "ph": "/ˈkɔrn/"}, {"en": "corn bread", "zh": "玉米麵包", "ph": "/ˈkɔrn ˈbrɛd/"}, {"en": "corn on the cob", "zh": "玉米棒", "ph": "/ˈkɔrn ˈɑn ðə ˈkɑb/"}, {"en": "cottage cheese", "zh": "卡達乳酪;卡特基乳酪", "ph": "/ˈkɑtədʒ ˈtʃiz/"}, {"en": "crab", "zh": "蟹;螃蟹", "ph": "/ˈkræb/"}, {"en": "cracker", "zh": "餅乾", "ph": "/ˈkrækɚ/"}, {"en": "cream", "zh": "奶精;動物性鮮奶油，由牛乳所製成。", "ph": "/ˈkrim/"}, {"en": "cream of broccoli soup", "zh": "奶油青花菜濃湯;花椰菜奶油濃湯", "ph": "/ˈkrim ˈʌv ˈbrɑkəli ˈsup/"}, {"en": "cream puff with vanilla custard filling", "zh": "香草餡奶油泡芙", "ph": "/ˈkrim ˈpʌf ˈwɪð vəˈnɪlə ˈkʌstɚd ˈfɪlɪŋ/"}, {"en": "cream soup", "zh": "奶油濃湯，烹調時要加入鮮奶油", "ph": "/ˈkrim ˈsup/"}, {"en": "creme caramel", "zh": "焦糖布丁", "ph": "/ˈkrim ˈkɛrəməl/"}, {"en": "croissant", "zh": "可頌麵包;新月型麵包;牛角麵包", "ph": "/ˌkwɑˈsɑnt/"}, {"en": "crouton", "zh": "麵包丁", "ph": "/ˈkrutən/"}, {"en": "cucumber", "zh": "黃瓜", "ph": "/ˈkjukəmbɚ/"}, {"en": "cuisine", "zh": "美食;料理;菜餚", "ph": "/kwɪˈzin/"}, {"en": "culinary", "zh": "烹飪的;廚房的", "ph": "/ˈkjulɪˌnɛri/"}, {"en": "culinary art", "zh": "廚藝", "ph": "/ˈkjulɪˌnɛri ˈɑrt/"}, {"en": "cup (", "zh": "紙)杯", "ph": "/ˈkʌp/"}, {"en": "cupcake", "zh": "杯子蛋糕", "ph": "/ˈkʌˌpkek/"}, {"en": "curd", "zh": "凝乳;稠而軟的物質，可製奶酪", "ph": "/ˈkɝd/"}, {"en": "curry", "zh": "咖哩", "ph": "/ˈkʌri/"}, {"en": "customer", "zh": "顧客", "ph": "/ˈkʌstəmɚ/"}, {"en": "cutting board", "zh": "砧板", "ph": "/ˈkʌtɪŋ ˈbɔrd/"}, {"en": "dark chocolate", "zh": "巧克力磚;黑巧克力", "ph": "/ˈdɑrk ˈtʃɔklət/"}, {"en": "decaf", "zh": "低咖啡因咖啡", "ph": "/ˈdikæf/"}, {"en": "deep-fry", "zh": "油炸烹調，是一種利用對流法導熱的烹調方式", "ph": "/ˈdip ˈfraɪ/"}, {"en": "deglaze", "zh": "調製肉汁", "ph": null}, {"en": "delicious", "zh": "美味可口的", "ph": "/dɪˈlɪʃəs/"}, {"en": "dessert", "zh": "點心;甜點", "ph": "/dɪˈzɝt/"}, {"en": "dessert fork", "zh": "甜點叉;點心叉", "ph": "/dɪˈzɝt ˈfɔrk/"}, {"en": "dessert spoon", "zh": "甜點湯，點心匙", "ph": "/dɪˈzɝt ˈspun/"}, {"en": "dice", "zh": "丁狀;切丁", "ph": "/ˈdaɪs/"}, {"en": "Dijon mustard", "zh": "法式純第戎芥末醬，是用芥末籽製造", "ph": "/ˈdiˌʒɑn ˈmʌstɚd/"}, {"en": "dill", "zh": "蒔蘿草", "ph": "/ˈdɪl/"}, {"en": "dinner fork", "zh": "主食叉;餐叉", "ph": "/ˈdɪnɚ ˈfɔrk/"}, {"en": "dinner knife", "zh": "刀子", "ph": "/ˈdɪnɚ ˈnaɪf/"}, {"en": "dinner plate", "zh": "主餐盤", "ph": "/ˈdɪnɚ ˈplet/"}, {"en": "dish", "zh": "盤菜", "ph": "/ˈdɪʃ/"}, {"en": "dishwasher", "zh": "洗碗機", "ph": "/ˈdɪˌʃwɑʃɚ/"}, {"en": "distilled water", "zh": "蒸餾水", "ph": "/dɪˈstɪld ˈwɔtɚ/"}, {"en": "doughnut", "zh": "甜甜圈;油炸圈餅", "ph": "/ˈdoˌnʌt/"}, {"en": "dressing", "zh": "調味醬料;填料", "ph": "/ˈdrɛsɪŋ/"}, {"en": "dried fruit", "zh": "乾果", "ph": "/ˈdraɪd ˈfrut/"}, {"en": "drinking yogurt", "zh": "優酪乳", "ph": "/ˈdrɪŋkɪŋ ˈjoɡɚt/"}, {"en": "duck", "zh": "鴨肉", "ph": "/ˈdʌk/"}, {"en": "dumpling", "zh": "水餃", "ph": "/ˈdʌmplɪŋ/"}, {"en": "eel", "zh": "鰻魚", "ph": "/ˈil/"}, {"en": "egg", "zh": "雞蛋;蛋", "ph": "/ˈɛɡ/"}, {"en": "eggplant", "zh": "茄子", "ph": "/ˈɛˌɡplænt/"}, {"en": "enchilada", "zh": "辣醬墨西哥捲餅", "ph": "/ɛntʃɪˈlɑdə/"}, {"en": "entrée", "zh": "主菜;主餐", "ph": null}, {"en": "espresso", "zh": "濃縮咖啡", "ph": "/ˌɛˈsprɛso/"}, {"en": "espresso coffee", "zh": "義式咖啡", "ph": "/ˌɛˈsprɛso ˈkɑfi/"}, {"en": "excellent", "zh": "很棒的;優秀的", "ph": "/ˈɛksələnt/"}, {"en": "fat", "zh": "肥胖的;脂肪", "ph": "/ˈfæt/"}, {"en": "fig", "zh": "無花果", "ph": "/ˈfɪɡ/"}, {"en": "filling", "zh": "餡料", "ph": "/ˈfɪlɪŋ/"}, {"en": "fish", "zh": "魚", "ph": "/ˈfɪʃ/"}, {"en": "fish sauce", "zh": "魚露", "ph": "/ˈfɪʃ ˈsɔs/"}, {"en": "flambe", "zh": "在表面澆白蘭地點燃火後端出的食品", "ph": null}, {"en": "flat (", "zh": "食物等)淡而無味的;(酒或汽水)氣跑光的", "ph": "/ˈflæt/"}, {"en": "flour", "zh": "麵粉", "ph": "/ˈflaʊɚ/"}, {"en": "fondant", "zh": "軟糖;糖果餡料(翻糖)", "ph": null}, {"en": "food", "zh": "食物;食品", "ph": "/ˈfud/"}, {"en": "food processor", "zh": "食物調理機", "ph": "/ˈfud ˈprɑˌsɛsɚ/"}, {"en": "fork", "zh": "叉子", "ph": "/ˈfɔrk/"}, {"en": "French", "zh": "法式", "ph": "/ˈfrɛntʃ/"}, {"en": "French bread", "zh": "法式麵包", "ph": "/ˈfrɛntʃ ˈbrɛd/"}, {"en": "French fries", "zh": "炸薯條;冷凍馬鈴薯條;炸馬鈴薯泥", "ph": "/ˈfrɛntʃ ˈfraɪz/"}, {"en": "French toast", "zh": "法式吐司", "ph": "/ˈfrɛntʃ ˈtost/"}, {"en": "fresh chicken", "zh": "新鮮雞肉", "ph": "/ˈfrɛʃ ˈtʃɪkən/"}, {"en": "fried", "zh": "煎的;炸的", "ph": "/ˈfraɪd/"}, {"en": "fried bread stick", "zh": "油條", "ph": "/ˈfraɪd ˈbrɛd ˈstɪk/"}, {"en": "fried chicken", "zh": "炸雞", "ph": "/ˈfraɪd ˈtʃɪkən/"}, {"en": "fried egg", "zh": "煎荷包蛋", "ph": "/ˈfraɪd ˈɛɡ/"}, {"en": "fried rice", "zh": "炒飯", "ph": "/ˈfraɪd ˈraɪs/"}, {"en": "fried rice with egg", "zh": "蛋炒飯", "ph": "/ˈfraɪd ˈraɪs ˈwɪð ˈɛɡ/"}, {"en": "frosting", "zh": "糖霜", "ph": "/ˈfrɔstɪŋ/"}, {"en": "fruit", "zh": "水果", "ph": "/ˈfrut/"}, {"en": "fruity", "zh": "水果口味的", "ph": "/ˈfruti/"}, {"en": "fry", "zh": "炒;煎", "ph": "/ˈfraɪ/"}, {"en": "frying oil", "zh": "油炸或煎炸之用油", "ph": "/ˈfraɪɪŋ ˈɔɪl/"}, {"en": "frying pan", "zh": "平底鍋;煎鍋", "ph": "/ˈfraɪɪŋ ˈpæn/"}, {"en": "fungus", "zh": "雲耳;菌類;蘑菇;真菌", "ph": "/ˈfʌŋɡəs/"}, {"en": "gallon", "zh": "加侖", "ph": "/ˈɡælən/"}, {"en": "ganache", "zh": "含鮮奶油的巧克力;甘那許巧克力", "ph": null}, {"en": "garlic", "zh": "蒜頭;大蒜", "ph": "/ˈɡɑrlɪk/"}, {"en": "garnish", "zh": "配菜", "ph": "/ˈɡɑrnɪʃ/"}, {"en": "gelatin", "zh": "吉力丁", "ph": "/ˈdʒɛlətən/"}, {"en": "Gin", "zh": "琴酒", "ph": "/ˈdʒɪn/"}, {"en": "ginger", "zh": "薑", "ph": "/ˈdʒɪndʒɚ/"}, {"en": "ginger ale", "zh": "薑汁汽水", "ph": "/ˈdʒɪndʒɚ ˈel/"}, {"en": "glace icing", "zh": "糖衣", "ph": "/ˈɡles ˈaɪsɪŋ/"}, {"en": "Gouda cheese", "zh": "哥達乳酪", "ph": null}, {"en": "grain", "zh": "穀類", "ph": "/ˈɡren/"}, {"en": "Grand Marnier", "zh": "干邑香橙酒;桔子甜酒", "ph": null}, {"en": "grape", "zh": "葡萄", "ph": "/ˈɡrep/"}, {"en": "grapefruit", "zh": "葡萄柚", "ph": "/ˈɡreˌpfrut/"}, {"en": "grapefruit juice", "zh": "葡萄柚汁", "ph": "/ˈɡreˌpfrut ˈdʒus/"}, {"en": "grate", "zh": "刨絲;磨粉", "ph": "/ˈɡret/"}, {"en": "grater", "zh": "擦菜板", "ph": "/ˈɡretɚ/"}, {"en": "gravy", "zh": "牛骨肉汁", "ph": "/ˈɡrevi/"}, {"en": "green onion", "zh": "青蔥", "ph": "/ˈɡrin ˈʌnjən/"}, {"en": "green pepper", "zh": "青椒", "ph": "/ˈɡrin ˈpɛpɚ/"}, {"en": "green tea", "zh": "綠茶", "ph": "/ˈɡrin ˈti/"}, {"en": "grenadine syrup", "zh": "紅石榴糖漿", "ph": null}, {"en": "griddle", "zh": "淺鍋;煎爐", "ph": null}, {"en": "grill", "zh": "烤架燒烤:烤架", "ph": "/ˈɡrɪl/"}, {"en": "grilled", "zh": "烤的", "ph": "/ˈɡrɪld/"}, {"en": "Gruyere cheese", "zh": "葛利亞乳酪", "ph": null}, {"en": "guava", "zh": "芭樂;番石榴", "ph": "/ˈɡwɑvə/"}, {"en": "guava juice", "zh": "番石榴汁", "ph": "/ˈɡwɑvə ˈdʒus/"}, {"en": "guidebook", "zh": "導覽手冊;旅遊指南", "ph": "/ˈɡaɪˌdbʊk/"}, {"en": "gumdrop", "zh": "水果軟糖", "ph": null}, {"en": "ham", "zh": "洋火腿", "ph": "/ˈhæm/"}, {"en": "hamburger", "zh": "漢堡", "ph": "/ˈhæmbɚɡɚ/"}, {"en": "hard liquor", "zh": "烈性酒;烈酒", "ph": "/ˈhɑrd ˈlɪkɚ/"}, {"en": "hash brown", "zh": "薯餅", "ph": "/ˈhæʃ ˈbraʊn/"}, {"en": "hash brown potato", "zh": "薯餅", "ph": "/ˈhæʃ ˈbraʊn pəˈteˌto/"}, {"en": "highball glass", "zh": "高飛球杯", "ph": null}, {"en": "honey", "zh": "蜂蜜;蜜糖", "ph": "/ˈhʌni/"}, {"en": "honeydew melon", "zh": "香瓜;哈密瓜;白蘭瓜", "ph": "/ˈhʌniˌdu ˈmɛlən/"}, {"en": "hors d'oeuvre", "zh": "開胃菜", "ph": "/ˈhɔrz ˈdɝv/"}, {"en": "horseradish", "zh": "辣根醬;辣根", "ph": "/ˈhɔˌrsrædɪʃ/"}, {"en": "hospitality", "zh": "泛指餐旅服務;款待;好客", "ph": "/ˌhɑspəˈtæləti/"}, {"en": "hot dog", "zh": "熱狗", "ph": "/ˈhɑt ˈdɔɡ/"}, {"en": "hot mitt", "zh": "隔熱手套", "ph": "/ˈhɑt ˈmɪt/"}, {"en": "house salad", "zh": "招牌沙拉", "ph": "/ˈhaʊs ˈsæləd/"}, {"en": "ice bucket", "zh": "冰桶", "ph": "/ˈaɪs ˈbʌkət/"}, {"en": "ice cream", "zh": "冰淇淋", "ph": "/ˈaɪs ˈkrim/"}, {"en": "ice cube", "zh": "小方塊狀冰塊", "ph": "/ˈaɪs ˈkjub/"}, {"en": "ice tong", "zh": "冰夾", "ph": "/ˈaɪs ˈtɔŋ/"}, {"en": "ice wine", "zh": "冰酒", "ph": "/ˈaɪs ˈwaɪn/"}, {"en": "ice tea", "zh": "冰茶", "ph": "/ˈaɪs ˈti/"}, {"en": "icing sugar", "zh": "糖霜;糖粉", "ph": "/ˈaɪsɪŋ ˈʃʊɡɚ/"}, {"en": "instant coffee", "zh": "即溶咖啡", "ph": "/ˈɪnstənt ˈkɑfi/"}, {"en": "Irish coffee", "zh": "愛爾蘭咖啡", "ph": "/ˈaɪrɪʃ ˈkɑfi/"}, {"en": "Italian", "zh": "義式", "ph": "/ˌɪˈtæljən/"}, {"en": "jam", "zh": "果醬", "ph": "/ˈdʒæm/"}, {"en": "Japanese yen", "zh": "日圓;日幣", "ph": "/ˌdʒæpəˈniz ˈjɛn/"}, {"en": "jelly", "zh": "透明果醬", "ph": "/ˈdʒɛli/"}, {"en": "jelly bean", "zh": "軟糖", "ph": "/ˈdʒɛli ˈbin/"}, {"en": "jigger", "zh": "量酒器", "ph": null}, {"en": "juice", "zh": "果汁", "ph": "/ˈdʒus/"}, {"en": "julienne", "zh": "切成細絲的", "ph": null}, {"en": "just for kids", "zh": "兒童餐", "ph": "/ˈdʒʌst ˈfɔr ˈkɪdz/"}, {"en": "kale", "zh": "芥藍;甘藍類蔬菜", "ph": "/ˈkel/"}, {"en": "ketchup", "zh": "番茄醬", "ph": "/ˈkɛtʃəp/"}, {"en": "kiddie omelet", "zh": "兒童蛋包飯", "ph": "/ˈkɪdi ˈɑmlət/"}, {"en": "kirsch", "zh": "櫻桃酒;櫻桃白蘭地", "ph": "/ˈkɝʃ/"}, {"en": "kitchen cloth", "zh": "抹布", "ph": "/ˈkɪtʃən ˈklɔθ/"}, {"en": "kitchenware", "zh": "廚房用品", "ph": "/ˈkɪtʃəˌnwɛr/"}, {"en": "kiwi", "zh": "奇異果", "ph": "/ˈkiwi/"}, {"en": "kiwifruit", "zh": "奇異果", "ph": null}, {"en": "knead", "zh": "揉", "ph": "/ˈnid/"}, {"en": "knife", "zh": "刀", "ph": "/ˈnaɪf/"}, {"en": "kumquat", "zh": "金橘;金桔", "ph": "/ˈkʌmkwɑt/"}, {"en": "ladle", "zh": "長柄湯勺", "ph": "/ˈledəl/"}, {"en": "lamb", "zh": "羊肉", "ph": "/ˈlæm/"}, {"en": "lamb leg", "zh": "羊腿肉", "ph": "/ˈlæm ˈlɛɡ/"}, {"en": "lasagna", "zh": "千層麵", "ph": "/lɑˈsɑnjə/"}, {"en": "latte", "zh": "拿鐵咖啡", "ph": "/ˈlɑˌte/"}, {"en": "leaf", "zh": "葉", "ph": "/ˈlif/"}, {"en": "leek", "zh": "大蔥;韭蔥", "ph": "/ˈlik/"}, {"en": "legume", "zh": "豆類;豆莢", "ph": "/ˈlɛˌɡjum/"}, {"en": "lemon", "zh": "檸檬", "ph": "/ˈlɛmən/"}, {"en": "lemonade", "zh": "檸檬水;檸檬汁", "ph": "/ˈlɛməˈned/"}, {"en": "lettuce", "zh": "萵苣", "ph": "/ˈlɛtəs/"}, {"en": "light", "zh": "清淡的;燈光", "ph": "/ˈlaɪt/"}, {"en": "lime", "zh": "萊姆", "ph": "/ˈlaɪm/"}, {"en": "lion", "zh": "獅子", "ph": "/ˈlaɪən/"}, {"en": "liqueur", "zh": "香甜酒;利口酒", "ph": "/lɪˈkɝ/"}, {"en": "liqueur glass", "zh": "香甜酒杯", "ph": "/lɪˈkɝ ˈɡlæs/"}, {"en": "liquor", "zh": "蒸餾酒", "ph": "/ˈlɪkɚ/"}, {"en": "lobster", "zh": "龍蝦", "ph": "/ˈlɑbstɚ/"}, {"en": "loin", "zh": "腰肉", "ph": "/ˈlɔɪn/"}, {"en": "lollipop", "zh": "棒棒糖", "ph": "/ˈlɑliˌpɑp/"}, {"en": "low calories", "zh": "低卡路里", "ph": "/ˈlo ˈkælɚiz/"}, {"en": "low fat milk", "zh": "低脂牛奶", "ph": "/ˈlo ˈfæt ˈmɪlk/"}, {"en": "lunch box", "zh": "便當", "ph": "/ˈlʌntʃ ˈbɑks/"}, {"en": "lychee", "zh": "荔枝", "ph": null}, {"en": "macaroni", "zh": "通心麵", "ph": "/ˌmækɚˈoni/"}, {"en": "macaroni salad with mayonnaise", "zh": "蛋黃醬通心麵沙拉", "ph": "/ˌmækɚˈoni ˈsæləd ˈwɪð ˈmeəˌnez/"}, {"en": "main course", "zh": "主菜", "ph": "/ˈmen ˈkɔrs/"}, {"en": "maize", "zh": "玉蜀黍", "ph": "/ˈmez/"}, {"en": "mango", "zh": "芒果", "ph": "/ˈmæŋɡo/"}, {"en": "maple syrup", "zh": "楓糖漿", "ph": "/ˈmepəl ˈsɝəp/"}, {"en": "marinate", "zh": "浸泡滷汁;醃漬", "ph": "/ˈmɛrəˌnet/"}, {"en": "marmalad (", "zh": "含皮)橘子(或檸檬)果醬", "ph": null}, {"en": "marshmallow", "zh": "棉花糖", "ph": "/ˈmɑˌrʃmɛlo/"}, {"en": "marzipan", "zh": "杏仁糖", "ph": "/ˈmɑrzəpæn/"}, {"en": "mascarpone", "zh": "馬司卡邦乳酪;義大利軟乳酪", "ph": null}, {"en": "mash", "zh": "搗碎成泥狀;麥芽漿;糊狀物", "ph": "/ˈmæʃ/"}, {"en": "mashed potato", "zh": "馬鈴薯泥", "ph": "/ˈmæʃt pəˈteˌto/"}, {"en": "mayonnaise", "zh": "美乃滋;蛋黃醬", "ph": "/ˈmeəˌnez/"}, {"en": "measuring cup", "zh": "量杯", "ph": "/ˈmɛʒɚɪŋ ˈkʌp/"}, {"en": "meat", "zh": "肉類", "ph": "/ˈmit/"}, {"en": "meat hammer", "zh": "拍肉器", "ph": "/ˈmit ˈhæmɚ/"}, {"en": "medium-rare", "zh": "三~四分熟", "ph": "/ˈmidiəm ˈrɛr/"}, {"en": "medium-well", "zh": "六~七分熟", "ph": "/ˈmidiəm ˈwɛl/"}, {"en": "menu", "zh": "菜單", "ph": "/ˈmɛnju/"}, {"en": "Mexican", "zh": "墨西哥式", "ph": "/ˈmɛksəkən/"}, {"en": "microwave", "zh": "微波爐", "ph": "/ˈmaɪkrəˌwev/"}, {"en": "milk", "zh": "牛奶:鮮奶", "ph": "/ˈmɪlk/"}, {"en": "milk chocolate", "zh": "牛奶巧克力", "ph": "/ˈmɪlk ˈtʃɔklət/"}, {"en": "milk powder", "zh": "奶粉", "ph": "/ˈmɪlk ˈpaʊdɚ/"}, {"en": "milk shake", "zh": "奶昔", "ph": "/ˈmɪlk ˈʃek/"}, {"en": "mince", "zh": "末狀;絞狀", "ph": "/ˈmɪns/"}, {"en": "mineral water", "zh": "礦泉水", "ph": "/ˈmɪnɚəl ˈwɔtɚ/"}, {"en": "minestrone", "zh": "義大利蔬菜湯", "ph": "/ˌmɪnəˈstroˌni/"}, {"en": "mint", "zh": "薄荷;薄荷糖", "ph": "/ˈmɪnt/"}, {"en": "mirepoix", "zh": "調味蔬菜", "ph": null}, {"en": "mixed drinks", "zh": "混合性飲料", "ph": "/ˈmɪkst ˈdrɪŋks/"}, {"en": "mixing", "zh": "混合", "ph": "/ˈmɪksɪŋ/"}, {"en": "mixing bowl", "zh": "混合盆;攪拌碗", "ph": "/ˈmɪksɪŋ ˈbol/"}, {"en": "mocktail", "zh": "無酒精型雞尾酒", "ph": null}, {"en": "monkey", "zh": "猴子", "ph": "/ˈmʌŋki/"}, {"en": "mornay sauce", "zh": "乳酪奶油調味醬;莫內醬汁", "ph": null}, {"en": "mousse", "zh": "慕斯", "ph": "/ˈmus/"}, {"en": "Mozzarella", "zh": "摩札瑞拉乳酪;義大利白乾乳酪", "ph": "/ˌmɑtsəˈrɛlə/"}, {"en": "muffin", "zh": "鬆餅", "ph": "/ˈmʌfən/"}, {"en": "mussel", "zh": "貽貝;淡菜", "ph": "/ˈmʌsəl/"}, {"en": "mustard", "zh": "芥末;芥菜;芥子醬", "ph": "/ˈmʌstɚd/"}, {"en": "napkin", "zh": "餐巾", "ph": "/ˈnæpkɪn/"}, {"en": "no refills", "zh": "不可續杯", "ph": "/ˈno riˈfɪlz/"}, {"en": "noisy", "zh": "嘈雜的;喧鬧的", "ph": "/ˈnɔɪzi/"}, {"en": "nonalcoholic", "zh": "非酒精性的", "ph": "/ˌnɑˌnælkəˈhɑlɪk/"}, {"en": "nougat", "zh": "牛軋糖", "ph": null}, {"en": "nutmeg", "zh": "荳蔻(粉)", "ph": "/ˈnʌˌtmɛɡ/"}, {"en": "oatmeal", "zh": "燕麥片", "ph": "/ˈoˌtmil/"}, {"en": "old fashioned glass", "zh": "老式酒杯", "ph": "/ˈold ˈfæʃənd ˈɡlæs/"}, {"en": "olive", "zh": "青橄欖", "ph": "/ˈɑləv/"}, {"en": "olive oil", "zh": "橄欖油", "ph": "/ˈɑləv ˈɔɪl/"}, {"en": "omelet", "zh": "杏力蛋;恩利蛋;煎蛋捲", "ph": "/ˈɑmlət/"}, {"en": "omelette", "zh": "杏力蛋;恩利蛋", "ph": null}, {"en": "on the rocks", "zh": "加冰塊", "ph": "/ˈɑn ðə ˈrɑks/"}, {"en": "onion", "zh": "洋蔥", "ph": "/ˈʌnjən/"}, {"en": "onion rings", "zh": "洋蔥圈", "ph": "/ˈʌnjən ˈrɪŋz/"}, {"en": "onion soup", "zh": "洋蔥湯", "ph": "/ˈʌnjən ˈsup/"}, {"en": "oolong tea", "zh": "烏龍茶", "ph": "/ˈulɔŋ ˈti/"}, {"en": "orange", "zh": "柳丁;柳橙", "ph": "/ˈɔrəndʒ/"}, {"en": "orangeade", "zh": "橘子水", "ph": null}, {"en": "oregano", "zh": "奧勒岡", "ph": "/ˌɔˈrɛɡəˌno/"}, {"en": "original", "zh": "原味", "ph": "/ɚˈɪdʒənəl/"}, {"en": "osso buco", "zh": "歐索布可", "ph": null}, {"en": "oven", "zh": "烤箱", "ph": "/ˈʌvən/"}, {"en": "over easy", "zh": "蛋煎雙面(半熟)", "ph": "/ˈovɚ ˈizi/"}, {"en": "over hard", "zh": "蛋煎雙面(全熟)", "ph": "/ˈovɚ ˈhɑrd/"}, {"en": "overdone", "zh": "煮過熟的", "ph": "/ˈovɚˈdʌn/"}, {"en": "oyster", "zh": "牡蠣", "ph": "/ˈɔɪstɚ/"}, {"en": "oyster sauce", "zh": "蠔油", "ph": "/ˈɔɪstɚ ˈsɔs/"}, {"en": "paella", "zh": "西班牙海鮮燴飯", "ph": null}, {"en": "pan", "zh": "平底鍋", "ph": "/ˈpæn/"}, {"en": "pan fried pork loin with braised red cabbage", "zh": "煎豬排附燜紫高麗菜", "ph": "/ˈpæn ˈfraɪd ˈpɔrk ˈlɔɪn ˈwɪð ˈbrezd ˈrɛd ˈkæbədʒ/"}, {"en": "pancake", "zh": "薄煎餅;鬆餅", "ph": "/ˈpæˌnkek/"}, {"en": "papaya", "zh": "木瓜", "ph": "/pəˈpaɪə/"}, {"en": "paprika", "zh": "匈牙利紅辣椒粉", "ph": "/pæˈprikə/"}, {"en": "paring knife", "zh": "削皮刀", "ph": "/ˈpɛrɪŋ ˈnaɪf/"}, {"en": "Parmesan cheese", "zh": "巴美森乳酪;帕馬森乾酪", "ph": "/ˈpɑrməˌzɑn ˈtʃiz/"}, {"en": "parsley", "zh": "香芹;荷蘭芹;香菜", "ph": "/ˈpɑrsli/"}, {"en": "passion fruit", "zh": "百香果", "ph": "/ˈpæʃən ˈfrut/"}, {"en": "pasta", "zh": "麵食類", "ph": "/ˈpɑstə/"}, {"en": "pastry", "zh": "糕點;酥皮點心", "ph": "/ˈpestri/"}, {"en": "paysanne soup", "zh": "蔬菜片湯", "ph": null}, {"en": "pea", "zh": "豌豆", "ph": "/ˈpi/"}, {"en": "peach", "zh": "桃子;水蜜桃", "ph": "/ˈpitʃ/"}, {"en": "peach juice", "zh": "水蜜桃汁", "ph": "/ˈpitʃ ˈdʒus/"}, {"en": "peacock", "zh": "孔雀", "ph": "/ˈpiˌkɑk/"}, {"en": "peanut butter", "zh": "花生醬", "ph": "/ˈpinət ˈbʌtɚ/"}, {"en": "pear", "zh": "梨;梨子", "ph": "/ˈpɛr/"}, {"en": "peel", "zh": "果皮;削皮", "ph": "/ˈpil/"}, {"en": "peeler", "zh": "削皮器", "ph": "/ˈpilɚ/"}, {"en": "pekoe", "zh": "錫蘭紅茶;白毫", "ph": null}, {"en": "pepper", "zh": "胡椒", "ph": "/ˈpɛpɚ/"}, {"en": "pepper shaker", "zh": "胡椒瓶", "ph": "/ˈpɛpɚ ˈʃekɚ/"}, {"en": "persimmon", "zh": "柿子", "ph": null}, {"en": "pesto", "zh": "青醬", "ph": null}, {"en": "petit four", "zh": "花色小蛋糕", "ph": "/ˈpɛti ˈfɔr/"}, {"en": "pickle", "zh": "醃黃瓜;醃菜;泡菜", "ph": "/ˈpɪkəl/"}, {"en": "pickled cabbage", "zh": "泡菜", "ph": "/ˈpɪkəld ˈkæbədʒ/"}, {"en": "pie", "zh": "派;西式餡餅", "ph": "/ˈpaɪ/"}, {"en": "pie pan", "zh": "派盤;餡餅鍋", "ph": "/ˈpaɪ ˈpæn/"}, {"en": "pineapple", "zh": "鳳梨;菠蘿", "ph": "/ˈpaɪˌnæpəl/"}, {"en": "pineapple juice", "zh": "鳳梨汁", "ph": "/ˈpaɪˌnæpəl ˈdʒus/"}, {"en": "pizza", "zh": "披薩", "ph": "/ˈpitsə/"}, {"en": "plastic wrap", "zh": "保鮮膜", "ph": "/ˈplæstɪk ˈræp/"}, {"en": "plate", "zh": "盤子", "ph": "/ˈplet/"}, {"en": "plum", "zh": "李子;梅子", "ph": "/ˈplʌm/"}, {"en": "poach", "zh": "水波煮;隔水燉", "ph": "/ˈpotʃ/"}, {"en": "popcorn", "zh": "爆米花", "ph": "/ˈpɑˌpkɔrn/"}, {"en": "popular", "zh": "很受歡迎的;流行的", "ph": "/ˈpɑpjəlɚ/"}, {"en": "pork", "zh": "豬肉", "ph": "/ˈpɔrk/"}, {"en": "pork chop", "zh": "帶骨豬排", "ph": "/ˈpɔrk ˈtʃɑp/"}, {"en": "porridge", "zh": "麥片粥", "ph": "/ˈpɔrədʒ/"}, {"en": "postpone", "zh": "延期;推遲;使推遲", "ph": "/poˈstpon/"}, {"en": "pot", "zh": "湯鍋", "ph": "/ˈpɑt/"}, {"en": "pot sticker", "zh": "鍋貼", "ph": "/ˈpɑt ˈstɪkɚ/"}, {"en": "potato", "zh": "馬鈴薯;土豆", "ph": "/pəˈteˌto/"}, {"en": "potato chip", "zh": "洋芋片", "ph": "/pəˈteˌto ˈtʃɪp/"}, {"en": "pour", "zh": "注入;倒;灌", "ph": "/ˈpɔr/"}, {"en": "pourer", "zh": "酒嘴;倒酒器", "ph": null}, {"en": "prawn", "zh": "蝦;大明蝦", "ph": "/ˈprɔn/"}, {"en": "preparing", "zh": "準備", "ph": "/priˈpɛrɪŋ/"}, {"en": "pretzel", "zh": "鹹脆捲餅;麻花;扭結狀麵包", "ph": "/ˈprɛtzəl/"}, {"en": "pudding", "zh": "布丁", "ph": "/ˈpʊdɪŋ/"}, {"en": "puff", "zh": "泡芙", "ph": "/ˈpʌf/"}, {"en": "pumpkin", "zh": "南瓜", "ph": "/ˈpʌmpkɪn/"}, {"en": "puree soup", "zh": "漿湯;濃湯", "ph": "/pjʊˈre ˈsup/"}, {"en": "quesadilla", "zh": "墨西哥薄餅", "ph": null}, {"en": "rainbow trout", "zh": "虹鱒", "ph": "/ˈreˌnbo ˈtraʊt/"}, {"en": "raisin", "zh": "葡萄乾", "ph": "/ˈrezɪn/"}, {"en": "range hood", "zh": "吸油煙機", "ph": "/ˈrendʒ ˈhʊd/"}, {"en": "receipt", "zh": "收據;發票", "ph": "/rɪˈsit/"}, {"en": "recipe", "zh": "食譜;烹調方法;配方", "ph": "/ˈrɛsəpi/"}, {"en": "red cabbage", "zh": "紫高麗菜;紅葉包心菜", "ph": "/ˈrɛd ˈkæbədʒ/"}, {"en": "red cherry", "zh": "紅櫻桃", "ph": "/ˈrɛd ˈtʃɛri/"}, {"en": "red wine", "zh": "紅葡萄酒;紅酒", "ph": "/ˈrɛd ˈwaɪn/"}, {"en": "red wine glass", "zh": "紅酒杯", "ph": "/ˈrɛd ˈwaɪn ˈɡlæs/"}, {"en": "refrigerator", "zh": "冰箱", "ph": "/rəˈfrɪdʒɚˌetɚ/"}, {"en": "rice", "zh": "白米;米飯", "ph": "/ˈraɪs/"}, {"en": "rice bun", "zh": "粽子", "ph": "/ˈraɪs ˈbʌn/"}, {"en": "rice cooker", "zh": "電鍋", "ph": "/ˈraɪs ˈkʊkɚ/"}, {"en": "rice milk", "zh": "米漿", "ph": "/ˈraɪs ˈmɪlk/"}, {"en": "ripe", "zh": "成熟的", "ph": "/ˈraɪp/"}, {"en": "roast", "zh": "在烤箱中烘烤;烤肉類食物", "ph": "/ˈrost/"}, {"en": "roast chicken", "zh": "烤雞", "ph": "/ˈrost ˈtʃɪkən/"}, {"en": "roasted beef", "zh": "烤牛肉;烤牛排", "ph": "/ˈrostəd ˈbif/"}, {"en": "roasted chicken au jus with potato cocotte", "zh": "原汁烤全雞附煎烤馬鈴薯", "ph": null}, {"en": "roll", "zh": "桿壓;捲;麵包捲", "ph": "/ˈrol/"}, {"en": "romaine lettuce", "zh": "蘿蔓菜;蘿蔓萵苣", "ph": "/roˈmen ˈlɛtəs/"}, {"en": "root", "zh": "根", "ph": "/ˈrut/"}, {"en": "rosemary", "zh": "迷迭香", "ph": "/ˈroˌzmɛri/"}, {"en": "roux", "zh": "麵糊", "ph": "/ˈru/"}, {"en": "royal icing", "zh": "蛋白糖霜;糖霜酥皮", "ph": "/ˈrɔɪəl ˈaɪsɪŋ/"}, {"en": "Rum", "zh": "蘭姆酒", "ph": "/ˈrʌm/"}, {"en": "rye bread", "zh": "黑麥麵包", "ph": "/ˈraɪ ˈbrɛd/"}, {"en": "saffron", "zh": "番紅花", "ph": "/ˈsæfrən/"}, {"en": "sage", "zh": "鼠尾草", "ph": "/ˈsedʒ/"}, {"en": "salad", "zh": "沙拉", "ph": "/ˈsæləd/"}, {"en": "salad dressing", "zh": "沙拉醬", "ph": "/ˈsæləd ˈdrɛsɪŋ/"}, {"en": "salad fork", "zh": "沙拉叉", "ph": "/ˈsæləd ˈfɔrk/"}, {"en": "salad knife", "zh": "沙拉刀", "ph": "/ˈsæləd ˈnaɪf/"}, {"en": "salad oil", "zh": "沙拉油", "ph": "/ˈsæləd ˈɔɪl/"}, {"en": "salad plate", "zh": "沙拉盤", "ph": "/ˈsæləd ˈplet/"}, {"en": "salamander", "zh": "明火烤爐，透過輻射導熱法烹調食物。", "ph": "/ˌsæləˈmændɚ/"}, {"en": "salami", "zh": "義大利香腸", "ph": "/səˈlɑmi/"}, {"en": "salmon", "zh": "鮭魚", "ph": "/ˈsæmən/"}, {"en": "salt", "zh": "鹽;細鹽", "ph": "/ˈsɔlt/"}, {"en": "salty", "zh": "鹹味;鹹的", "ph": "/ˈsɔlti/"}, {"en": "sandwich", "zh": "三明治", "ph": "/ˈsændwɪtʃ/"}, {"en": "sauce", "zh": "醬汁", "ph": "/ˈsɔs/"}, {"en": "saucepan", "zh": "沙司鍋;小型醬汁平底鍋;湯鍋", "ph": "/ˈsɔˌspæn/"}, {"en": "saucer", "zh": "茶碟;杯托;底盤", "ph": "/ˈsɔsɚ/"}, {"en": "sausage", "zh": "香腸", "ph": "/ˈsɔsədʒ/"}, {"en": "saute", "zh": "淺鍋油煎;爆香;炒;煸;嫩煎", "ph": "/sɔˈte/"}, {"en": "scale", "zh": "磅秤", "ph": "/ˈskel/"}, {"en": "scallop", "zh": "冷凍生干貝;扇貝", "ph": "/ˈskæləp/"}, {"en": "Scotch broth", "zh": "蘇格蘭羊肉湯", "ph": "/ˈskɑtʃ ˈbrɔθ/"}, {"en": "scrambled egg", "zh": "美英式早餐炒蛋", "ph": "/ˈskræmbəld ˈɛɡ/"}, {"en": "scrambled egg garnished with crispy bacon and tomato", "zh": "炒蛋附脆培根及番茄", "ph": "/ˈskræmbəld ˈɛɡ ˈɡɑrnɪʃt ˈwɪð ˈkrɪspi ˈbekən ənd təˈmeˌto/"}, {"en": "scrambled egg with saiteed sliced mushroom", "zh": "炒蛋附炒洋菇片", "ph": null}, {"en": "seafood", "zh": "海鮮", "ph": "/ˈsiˌfud/"}, {"en": "seafood fork", "zh": "海鮮叉", "ph": "/ˈsiˌfud ˈfɔrk/"}, {"en": "seasoning", "zh": "調味料", "ph": "/ˈsizənɪŋ/"}, {"en": "seed", "zh": "種子", "ph": "/ˈsid/"}, {"en": "service plate", "zh": "餐盤;墊餐盤", "ph": "/ˈsɝvəs ˈplet/"}, {"en": "serving spoon", "zh": "主菜匙;公勺", "ph": "/ˈsɝvɪŋ ˈspun/"}, {"en": "sesame oil", "zh": "芝麻油;麻油;香油", "ph": "/ˈsɛsəmi ˈɔɪl/"}, {"en": "shaker", "zh": "雪克杯;搖酒器", "ph": "/ˈʃekɚ/"}, {"en": "shallot", "zh": "紅蔥頭;冬聰;青蔥", "ph": null}, {"en": "shaomai", "zh": "燒賣", "ph": null}, {"en": "sherbet", "zh": "雪碧冰沙", "ph": "/ˈʃɝbət/"}, {"en": "Sherry", "zh": "雪莉酒", "ph": "/ˈʃɛri/"}, {"en": "sherry glass", "zh": "雪莉酒杯", "ph": "/ˈʃɛri ˈɡlæs/"}, {"en": "shortening", "zh": "酥油", "ph": "/ˈʃɔrtənɪŋ/"}, {"en": "shrimp", "zh": "草蝦", "ph": "/ˈʃrɪmp/"}, {"en": "shrimp cocktail", "zh": "鮮蝦沙拉;鮮蝦開胃菜;雞尾酒蝦", "ph": "/ˈʃrɪmp ˈkɑˌktel/"}, {"en": "side dish", "zh": "副餐;配菜", "ph": "/ˈsaɪd ˈdɪʃ/"}, {"en": "simmer", "zh": "慢煮，或稱為煨", "ph": "/ˈsɪmɚ/"}, {"en": "sirloin", "zh": "後腰脊肉", "ph": null}, {"en": "skim milk", "zh": "脫脂牛奶", "ph": "/ˈskɪm ˈmɪlk/"}, {"en": "skimmer", "zh": "漏勺", "ph": "/ˈskɪmɚ/"}, {"en": "slice", "zh": "薄片", "ph": "/ˈslaɪs/"}, {"en": "slotted spoon", "zh": "漏勺", "ph": "/ˈslɑtɪd ˈspun/"}, {"en": "smoked salmon", "zh": "煙燻鮭魚", "ph": "/ˈsmokt ˈsæmən/"}, {"en": "snack", "zh": "點心;小吃", "ph": "/ˈsnæk/"}, {"en": "snail", "zh": "蝸牛", "ph": "/ˈsnel/"}, {"en": "soda", "zh": "蘇打;汽水", "ph": "/ˈsodə/"}, {"en": "soda water", "zh": "蘇打水", "ph": "/ˈsodə ˈwɔtɚ/"}, {"en": "soft drink", "zh": "無酒精飲料;汽水", "ph": "/ˈsɑft ˈdrɪŋk/"}, {"en": "sommelier", "zh": "伺酒師;酒", "ph": null}, {"en": "soup", "zh": "湯", "ph": "/ˈsup/"}, {"en": "soup cup with saucer", "zh": "湯杯附底盤;湯盤", "ph": "/ˈsup ˈkʌp ˈwɪð ˈsɔsɚ/"}, {"en": "soup spoon", "zh": "小湯匙", "ph": "/ˈsup ˈspun/"}, {"en": "sour cream", "zh": "酸奶油", "ph": "/ˈsaʊɚ ˈkrim/"}, {"en": "sour glass", "zh": "酸酒杯", "ph": "/ˈsaʊɚ ˈɡlæs/"}, {"en": "soy", "zh": "醬油;大豆", "ph": "/ˈsɔɪ/"}, {"en": "soy milk", "zh": "豆漿", "ph": "/ˈsɔɪ ˈmɪlk/"}, {"en": "soy sauce", "zh": "醬油", "ph": "/ˈsɔɪ ˈsɔs/"}, {"en": "spaghetti", "zh": "義大利麵條", "ph": "/spəˈɡɛti/"}, {"en": "sparkling water", "zh": "蘇打水;氣泡礦泉水", "ph": "/ˈspɑrklɪŋ ˈwɔtɚ/"}, {"en": "spatula", "zh": "鍋鏟;抹刀", "ph": "/ˈspæˌtʃʊlə/"}, {"en": "spice", "zh": "辛香料", "ph": "/ˈspaɪs/"}, {"en": "spicy", "zh": "有加香料的;辣的", "ph": "/ˈspaɪsi/"}, {"en": "spinach", "zh": "菠菜", "ph": "/ˈspɪnətʃ/"}, {"en": "spirit", "zh": "烈酒", "ph": "/ˈspɪrət/"}, {"en": "sponge cake", "zh": "海綿蛋糕", "ph": "/ˈspʌndʒ ˈkek/"}, {"en": "spoon", "zh": "湯匙", "ph": "/ˈspun/"}, {"en": "spring onion", "zh": "蝦夷蔥;青蔥(英式用法)", "ph": "/ˈsprɪŋ ˈʌnjən/"}, {"en": "sprout", "zh": "苗;芽;嫩枝", "ph": "/ˈspraʊt/"}, {"en": "squid", "zh": "花枝;烏賊;魷魚", "ph": "/ˈskwɪd/"}, {"en": "stale", "zh": "走味的;腐壞的;不新鮮的", "ph": "/ˈstel/"}, {"en": "star fruit", "zh": "楊桃", "ph": "/ˈstɑr ˈfrut/"}, {"en": "starving", "zh": "飢餓的", "ph": "/ˈstɑrvɪŋ/"}, {"en": "steak", "zh": "牛排", "ph": "/ˈstek/"}, {"en": "steam", "zh": "蒸;蒸氣", "ph": "/ˈstim/"}, {"en": "steamed bun", "zh": "包子;饅頭", "ph": "/ˈstimd ˈbʌn/"}, {"en": "steamed dumpling", "zh": "蒸餃類;小籠包", "ph": "/ˈstimd ˈdʌmplɪŋ/"}, {"en": "stew", "zh": "煮;燉;燜", "ph": "/ˈstu/"}, {"en": "stewing", "zh": "燴;燉;煲", "ph": "/ˈstuɪŋ/"}, {"en": "stir", "zh": "攪拌", "ph": "/ˈstɝ/"}, {"en": "stir-fry", "zh": "炒", "ph": "/ˈstɝ ˈfraɪ/"}, {"en": "stirrer", "zh": "攪拌棒;攪拌器", "ph": null}, {"en": "stock pot", "zh": "高湯鍋;湯鍋", "ph": "/ˈstɑk ˈpɑt/"}, {"en": "stomach", "zh": "胃", "ph": "/ˈstʌmək/"}, {"en": "stove", "zh": "爐子;火爐", "ph": "/ˈstov/"}, {"en": "straight up (", "zh": "飲料)不加冰塊", "ph": "/ˈstret ˈʌp/"}, {"en": "strainer", "zh": "三角濾網;過濾器;隔冰器", "ph": null}, {"en": "strawberry", "zh": "草莓", "ph": "/ˈstrɔˌbɛri/"}, {"en": "strawberry juice", "zh": "草莓汁", "ph": "/ˈstrɔˌbɛri ˈdʒus/"}, {"en": "stuff", "zh": "填入餡料;填塞", "ph": "/ˈstʌf/"}, {"en": "sturgeon", "zh": "鱘魚", "ph": "/ˈstɝdʒən/"}, {"en": "sugar", "zh": "白砂糖;糖包", "ph": "/ˈʃʊɡɚ/"}, {"en": "sugar craft", "zh": "糖花", "ph": "/ˈʃʊɡɚ ˈkræft/"}, {"en": "sunny-side up", "zh": "煎單面蛋;溏心蛋;半熟蛋", "ph": "/ˈsʌni ˈsaɪd ˈʌp/"}, {"en": "sweet", "zh": "甜的", "ph": "/ˈswit/"}, {"en": "sweet corn", "zh": "甜玉米", "ph": "/ˈswit ˈkɔrn/"}, {"en": "sweet endings", "zh": "甜點", "ph": "/ˈswit ˈɛndɪŋz/"}, {"en": "sweet potato", "zh": "紅薯", "ph": "/ˈswit pəˈteˌto/"}, {"en": "syrup", "zh": "糖漿", "ph": "/ˈsɝəp/"}, {"en": "tabasco", "zh": "辣椒汁;塔巴斯哥辣椒", "ph": "/təˈbæsko/"}, {"en": "table spoon (", "zh": "大)湯匙", "ph": "/ˈtebəl ˈspun/"}, {"en": "taco", "zh": "塔可餅;墨西哥玉米餅", "ph": "/ˈtɑko/"}, {"en": "take your time", "zh": "慢慢來", "ph": "/ˈtek ˈjɔr ˈtaɪm/"}, {"en": "tangerine", "zh": "橘子", "ph": "/ˌtændʒɚˈin/"}, {"en": "tap water", "zh": "自來水", "ph": "/ˈtæp ˈwɔtɚ/"}, {"en": "taro", "zh": "芋頭", "ph": "/ˈtɛro/"}, {"en": "tart", "zh": "餡餅;塔", "ph": "/ˈtɑrt/"}, {"en": "T-bone steak", "zh": "丁骨牛排", "ph": "/ˈti ˈbon ˈstek/"}, {"en": "tea", "zh": "茶碟;杯托;底盤", "ph": "/ˈti/"}, {"en": "tea bag", "zh": "茶包", "ph": "/ˈti ˈbæɡ/"}, {"en": "Tequila", "zh": "特吉拉;龍舌蘭酒", "ph": "/təˈkilə/"}, {"en": "Tequila Sunrise", "zh": "龍舌蘭日出", "ph": "/təˈkilə ˈsʌˌnraɪz/"}, {"en": "terrible", "zh": "可怕的", "ph": "/ˈtɛrəbəl/"}, {"en": "terrific", "zh": "很棒的", "ph": "/tɚˈɪfɪk/"}, {"en": "thousand island dressing", "zh": "千島沙拉醬", "ph": "/ˈθaʊzənd ˈaɪlənd ˈdrɛsɪŋ/"}, {"en": "Thai food", "zh": "泰式料理", "ph": "/ˈtaɪ ˈfud/"}, {"en": "thyme", "zh": "百里香", "ph": "/ˈθaɪm/"}, {"en": "tiramisu", "zh": "提拉米蘇;義大利乳酪蛋糕", "ph": "/ˌtɪrəˈmɪˌsu/"}, {"en": "toast", "zh": "烤麵包;吐司", "ph": "/ˈtost/"}, {"en": "toaster", "zh": "烤麵包機", "ph": "/ˈtostɚ/"}, {"en": "toffee", "zh": "太妃糖", "ph": "/ˈtɑfi/"}, {"en": "tofu", "zh": "豆腐", "ph": "/ˈtofu/"}, {"en": "tomato", "zh": "番茄", "ph": "/təˈmeˌto/"}, {"en": "tomato paste", "zh": "番茄糊;番茄醬", "ph": "/təˈmeˌto ˈpest/"}, {"en": "tomato soup", "zh": "番茄湯", "ph": "/təˈmeˌto ˈsup/"}, {"en": "tonic water", "zh": "奎寧水", "ph": "/ˈtɑnɪk ˈwɔtɚ/"}, {"en": "toothpick", "zh": "牙籤", "ph": "/ˈtuˌθpɪk/"}, {"en": "toss", "zh": "拌", "ph": "/ˈtɔs/"}, {"en": "tough", "zh": "硬的;老的", "ph": "/ˈtʌf/"}, {"en": "towel", "zh": "毛巾", "ph": "/ˈtaʊəl/"}, {"en": "tray", "zh": "餐盤;托盤", "ph": "/ˈtre/"}, {"en": "trout", "zh": "鱒魚", "ph": "/ˈtraʊt/"}, {"en": "truffle", "zh": "松露;巧克力糖", "ph": "/ˈtrʌfəl/"}, {"en": "tuna", "zh": "鮪魚", "ph": "/ˈtunə/"}, {"en": "turnip", "zh": "白蘿蔔;蕪菁", "ph": "/ˈtɝnəp/"}, {"en": "underdone", "zh": "沒煮熟的", "ph": null}, {"en": "unsweetened chocolate", "zh": "純巧克力", "ph": null}, {"en": "US dollar", "zh": "美元", "ph": "/ˈʌs ˈdɑlɚ/"}, {"en": "utensil", "zh": "器具", "ph": "/juˈtɛnsəl/"}, {"en": "vanilla", "zh": "香精草", "ph": "/vəˈnɪlə/"}, {"en": "vegetable", "zh": "蔬菜", "ph": "/ˈvɛdʒtəbəl/"}, {"en": "vegetarian", "zh": "素食主義的;素菜的;素食者", "ph": "/ˌvɛdʒəˈtɛˌriən/"}, {"en": "vichyssoise", "zh": "蒜苗馬鈴薯冷湯;法式奶油濃湯", "ph": "/ˌviʃɪˈswɑz/"}, {"en": "vidalia onion", "zh": "甜蔥", "ph": "/vɪˈdeljə ˈʌnjən/"}, {"en": "vinaigrette", "zh": "油醋沙拉醬", "ph": null}, {"en": "vinegar", "zh": "醋", "ph": "/ˈvɪnəɡɚ/"}, {"en": "vinegar juice", "zh": "醋果汁", "ph": "/ˈvɪnəɡɚ ˈdʒus/"}, {"en": "vinegar oil", "zh": "油醋汁", "ph": "/ˈvɪnəɡɚ ˈɔɪl/"}, {"en": "Vodka", "zh": "伏特加酒", "ph": "/ˈvɑdkə/"}, {"en": "waffle", "zh": "胡扯;華夫餅乾;烘餅", "ph": "/ˈwɑfəl/"}, {"en": "waiter", "zh": "服務員", "ph": "/ˈwetɚ/"}, {"en": "Waldorf salad American style", "zh": "美式華爾道夫沙拉", "ph": "/ˈwɔldɔrf ˈsæləd əˈmɛrəkən ˈstaɪl/"}, {"en": "walnut", "zh": "胡桃仁;核桃", "ph": "/ˈwɔˌlnʌt/"}, {"en": "water", "zh": "水", "ph": "/ˈwɔtɚ/"}, {"en": "water glass", "zh": "水杯", "ph": "/ˈwɔtɚ ˈɡlæs/"}, {"en": "water goblet", "zh": "水杯(高腳杯)", "ph": "/ˈwɔtɚ ˈɡɑblət/"}, {"en": "watermelon", "zh": "西瓜", "ph": "/ˈwɔtɚˌmɛlən/"}, {"en": "wax apple", "zh": "蓮霧", "ph": "/ˈwæks ˈæpəl/"}, {"en": "well done", "zh": "八分熟，即全熟", "ph": "/ˈwɛl ˈdʌn/"}, {"en": "western", "zh": "西式的", "ph": "/ˈwɛstɚn/"}, {"en": "western culinary art", "zh": "西餐廚藝", "ph": "/ˈwɛstɚn ˈkjulɪˌnɛri ˈɑrt/"}, {"en": "whisk", "zh": "打蛋器;奶油攪拌器", "ph": "/ˈwɪsk/"}, {"en": "whisker", "zh": "打蛋器", "ph": "/ˈwɪskɚ/"}, {"en": "Whiskey", "zh": "威士忌", "ph": "/ˈwɪski/"}, {"en": "Whisky", "zh": "威士忌屬於基酒類", "ph": "/ˈwɪski/"}, {"en": "white chocolate", "zh": "白巧克力", "ph": "/ˈwaɪt ˈtʃɔklət/"}, {"en": "white pepper powder", "zh": "白胡椒粉", "ph": "/ˈwaɪt ˈpɛpɚ ˈpaʊdɚ/"}, {"en": "white stock", "zh": "白高湯", "ph": "/ˈwaɪt ˈstɑk/"}, {"en": "white wine", "zh": "白葡萄酒;白酒", "ph": "/ˈwaɪt ˈwaɪn/"}, {"en": "white wine glass", "zh": "白酒杯", "ph": "/ˈwaɪt ˈwaɪn ˈɡlæs/"}, {"en": "whole fat milk", "zh": "全脂牛奶", "ph": "/ˈhol ˈfæt ˈmɪlk/"}, {"en": "whole wheat bread", "zh": "全麥麵包", "ph": "/ˈhol ˈwit ˈbrɛd/"}, {"en": "wine", "zh": "葡萄酒;酒", "ph": "/ˈwaɪn/"}, {"en": "wine list", "zh": "酒單", "ph": "/ˈwaɪn ˈlɪst/"}, {"en": "wok", "zh": "炒鍋", "ph": "/ˈwɑk/"}, {"en": "worcestershire sauce", "zh": "辣醬油", "ph": "/ˈwʊstɚʃɚ ˈsɔs/"}, {"en": "xiaolongbao", "zh": "小籠包", "ph": null}, {"en": "yoghurt", "zh": "酸奶;優格;酸酪乳", "ph": null}, {"en": "yogurt", "zh": "優格;酸奶", "ph": "/ˈjoɡɚt/"}];
+const TEACHER_PASSWORD = "teacher";
+
+/* 六大測驗
+   type：spell / en2zh / audio2zh / audio2en / zh2audio / audio2ph */
+const TESTS = [
+  {id:1,name:"看中文拼英文",en:"SPELLING",icon:"✍️",desc:"看中文，拼寫出正確英文",minutes:20,type:"spell"},
+  {id:2,name:"看英文選中文",en:"MEANING",icon:"📖",desc:"看英文，選出正確中文字義",minutes:10,type:"en2zh"},
+  {id:3,name:"聽英文選中文",en:"LISTENING · MEANING",icon:"🎧",desc:"聽發音，選出正確中文",minutes:10,type:"audio2zh"},
+  {id:4,name:"聽英文選英文",en:"WORD DISCRIMINATION",icon:"🔊",desc:"聽發音，從相似拼字中選出正確英文",minutes:10,type:"audio2en"},
+  {id:5,name:"看中文選發音",en:"PRONUNCIATION",icon:"🗣️",desc:"看中文，聆聽 4 個發音選出正確的字",minutes:10,type:"zh2audio"},
+  {id:6,name:"看英文選英文",en:"SEE & LISTEN",icon:"🔊",desc:"看英文單字，聆聽 4 個發音選出相同的字",minutes:10,type:"en2audio"},
+];
+const QPT=100, PASS=70, MAXV=3;
+
+const POOL_ALL=WORDS.slice();
+const POOL_PH=WORDS.filter(w=>w.ph);
+const POOL_SPELL=WORDS.filter(w=>{const p=w.en.split(" ");return p.length<=2 && w.en.length<=16 && /^[A-Za-z0-9'\-]+( [A-Za-z0-9'\-]+)?$/.test(w.en);});
+
+let state={}; const memStore={};
+async function sSet(k,v){try{await window.storage.set(k,JSON.stringify(v),true);}catch(e){memStore[k]=v;}}
+async function sList(pre){try{const r=await window.storage.list(pre,true);const keys=(r&&r.keys)?r.keys.map(k=>typeof k==="string"?k:k.key):[];const out=[];for(const k of keys){try{const v=await window.storage.get(k,true);if(v)out.push(JSON.parse(v.value));}catch(_){}}return out;}catch(e){return Object.keys(memStore).filter(k=>k.startsWith(pre)).map(k=>memStore[k]);}}
+async function sDelete(k){try{await window.storage.delete(k,true);}catch(e){delete memStore[k];}}
+
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(s){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(s).classList.add("active");window.scrollTo(0,0);}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
+function mmss(s){const m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+function speak(word){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=.9;const vs=speechSynthesis.getVoices();const en=vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(en)u.voice=en;speechSynthesis.speak(u);return u;}catch(e){return null;}}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
+
+/* 相似拼字（測驗四誘答） */
+function editDist(a,b){const m=a.length,n=b.length;const dp=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)dp[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));}return dp[m][n];}
+function similarWords(target,n){const t=target.en.toLowerCase();const s=POOL_ALL.filter(w=>w.en.toLowerCase()!==t).map(w=>({w,d:editDist(t,w.en.toLowerCase())})).sort((a,b)=>a.d-b.d);return shuffle(s.slice(0,Math.max(n+6,9))).slice(0,n).map(x=>x.w);}
+
+/* 登入 */
+$("btnStudentLogin").onclick=()=>{const n=$("nameInput").value.trim();if(!n){toast("請輸入姓名");return;}state.student=n;state.className=($("classInput").value.trim())||"未分班";state.role="student";$("dashName").textContent=n;$("dashSub").textContent=state.className+" · 選擇一項測驗開始作答";loadDashboard();show("screen-dash");};
+$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnStudentLogin").click();});
+$("classInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("nameInput").focus();});
+$("btnLogout").onclick=()=>{state={};$("nameInput").value="";$("classInput").value="";show("screen-login");};
+$("btnTeacherLogout").onclick=()=>{state={};show("screen-login");};
+
+/* 老師登入 */
+$("btnTeacherLogin").onclick=()=>{$("pwError").textContent="";$("pwInput").value="";$("pwModal").classList.add("show");setTimeout(()=>$("pwInput").focus(),100);};
+$("pwCancel").onclick=()=>$("pwModal").classList.remove("show");
+$("pwSubmit").onclick=doTeacherLogin;
+$("pwInput").addEventListener("keydown",e=>{if(e.key==="Enter")doTeacherLogin();});
+function doTeacherLogin(){if($("pwInput").value!==TEACHER_PASSWORD){$("pwError").textContent="密碼錯誤，請再試一次";return;}$("pwModal").classList.remove("show");state.role="teacher";loadTeacher();show("screen-teacher");}
+function askConfirm(msg,title){return new Promise(res=>{$("confirmMsg").textContent=msg;$("confirmTitle").textContent=title||"確認";$("confirmModal").classList.add("show");const done=v=>{$("confirmModal").classList.remove("show");$("confirmYes").onclick=null;$("confirmNo").onclick=null;res(v);};$("confirmYes").onclick=()=>done(true);$("confirmNo").onclick=()=>done(false);});}
+
+/* 儀表板 */
+async function loadDashboard(){
+  const all=await sList("pvqc_result_");
+  const mine=all.filter(r=>r.name===state.student&&(r.className||"未分班")===state.className);
+  const best={};mine.forEach(r=>{if(!best[r.testId]||r.score>best[r.testId].score)best[r.testId]=r;});
+  const list=$("testList");list.innerHTML="";let passed=0,scores=[];
+  TESTS.forEach(t=>{
+    const b=best[t.id];let st='<div class="status st-none">未測驗</div>';
+    if(b){scores.push(b.score);if(b.passed){passed++;st=`<div class="status st-pass">${b.score}分 通過</div>`;}else st=`<div class="status st-fail">${b.score}分 未達</div>`;}
+    const el=document.createElement("div");el.className="test-card";
+    el.innerHTML=`<div class="idx">${t.id}</div><div class="info"><div class="t">${t.name}</div><div class="d">${t.desc}</div><div class="meta">${QPT} 題 · 限時 ${t.minutes} 分鐘</div></div>${st}`;
+    el.onclick=()=>openPrep(t);list.appendChild(el);
+  });
+  $("passedCount").textContent=passed;
+  $("bestAvg").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):"—";
+  const chip=$("certChip");
+  if(passed===6){chip.textContent="完整認證 ✓";chip.style.background="var(--gold-soft)";chip.style.color="#7a5307";}
+  else if(passed>0){chip.textContent=`進行中 ${passed}/6`;chip.style.background="var(--ok-soft)";chip.style.color="var(--ok)";}
+  else{chip.textContent="尚未取得";chip.style.background="rgba(255,255,255,.2)";chip.style.color="#fff";}
+}
+function openPrep(t){state.currentTest=t;$("prepIcon").textContent=t.icon;$("prepTitle").textContent=t.name;$("prepEn").textContent=t.en;$("prepTime").textContent=t.minutes+" 分鐘";show("screen-prep");}
+$("btnBackDash").onclick=()=>show("screen-dash");
+$("btnResultDash").onclick=()=>{loadDashboard();show("screen-dash");};
+
+/* 出題 */
+function poolFor(type){if(type==="spell")return POOL_SPELL;if(type==="audio2ph")return POOL_PH;return POOL_ALL;}
+function buildQuestions(t){
+  const pool=shuffle(poolFor(t.type)).slice(0,QPT);
+  return pool.map(word=>{
+    const q={word,type:t.type};
+    if(t.type!=="spell"){
+      let dis;
+      if(t.type==="audio2en") dis=similarWords(word,3);
+      else dis=shuffle(poolFor(t.type).filter(w=>w.en!==word.en)).slice(0,3);
+      let opts,correct;
+      if(t.type==="en2zh"||t.type==="audio2zh"){opts=[...dis.map(w=>w.zh),word.zh];correct=word.zh;}
+      else if(t.type==="audio2en"||t.type==="zh2audio"||t.type==="en2audio"){opts=[...dis.map(w=>w.en),word.en];correct=word.en;}
+      else{opts=[...dis.map(w=>w.ph),word.ph];correct=word.ph;} /* audio2ph */
+      q.options=shuffle(opts);q.correct=correct;
+    }
+    return q;
+  });
+}
+
+/* 開始 */
+$("btnStartExam").onclick=async()=>{
+  const t=state.currentTest;
+  state.questions=buildQuestions(t);state.index=0;state.answers=[];state.violations=0;state.timeLeft=t.minutes*60;
+  $("qType").textContent=t.name;$("qTotal").textContent=QPT;
+  try{const el=$("app");if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}catch(e){}
+  enableAntiCheat();show("screen-test");startTestTimer();renderQuestion();
+};
+function startTestTimer(){clearInterval(state.timer);updateClock();state.timer=setInterval(()=>{state.timeLeft--;updateClock();if(state.timeLeft<=0){clearInterval(state.timer);toast("時間到，自動繳交");submitRemaining();}},1000);}
+function updateClock(){$("timeText").textContent=mmss(Math.max(0,state.timeLeft));$("timer").classList.toggle("low",state.timeLeft<=30);}
+function isLast(){return state.index===QPT-1;}
+function nextLabel(){return isLast()?"完成並繳交":"下一題";}
+/* 去除題目中殘留的英文/音標字元，確保「看中文」題目為純中文 */
+function zhClean(s){return String(s).replace(/[A-Za-z\/ˈˌ\[\]]+/g,"").replace(/[，、;；]\s*$/,"").trim()||String(s);}
+
+/* 顯示題目 */
+function renderQuestion(){
+  const t=state.currentTest,i=state.index,q=state.questions[i];
+  state.selected=null;state.checked=false;
+  $("qNow").textContent=i+1;$("pbarFill").style.width=((i+1)/QPT*100)+"%";
+  const nextBtn=$("btnNext"),area=$("qArea");area.innerHTML="";
+  const typed=(t.type==="spell"), audioPick=(t.type==="zh2audio"||t.type==="en2audio");
+
+  if(typed){
+    area.innerHTML=`<div class="q-prompt"><div class="zh">${q.word.zh}</div><div class="hint">請拼出對應的英文</div></div>
+      <div class="spell-input"><input type="text" id="spellBox" placeholder="輸入英文…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div id="qFeedback"></div>`;
+    const box=$("spellBox");
+    box.addEventListener("input",()=>{state.selected=box.value.trim().toLowerCase();});
+    box.addEventListener("keydown",e=>{if(e.key==="Enter")nextBtn.click();});
+    setTimeout(()=>box.focus(),150);
+    nextBtn.textContent="確認作答";nextBtn.disabled=false;
+  }
+  else if(audioPick){
+    if(t.type==="zh2audio"){
+      area.innerHTML=`<div class="q-prompt"><div class="zh">${zhClean(q.word.zh)}</div><div class="hint">點按下方選項聆聽發音，選出正確的字</div></div><div id="optWrap"></div><div id="qFeedback"></div>`;
+    }else{ /* en2audio：看英文，從發音選項選相同的字 */
+      area.innerHTML=`<div class="q-prompt"><div class="en-word">${q.word.en}</div><div class="hint">看上方英文，從下方選項聆聽發音選出相同的字</div></div><div id="optWrap"></div><div id="qFeedback"></div>`;
+    }
+    renderAudioOptions($("optWrap"),q.options);
+    nextBtn.textContent="確認作答";nextBtn.disabled=false;
+  }
+  else{ /* en2zh / audio2zh / audio2en / audio2ph */
+    const mono=(t.type==="audio2ph");
+    if(t.type==="en2zh"){
+      area.innerHTML=`<div class="q-prompt"><div class="en-word">${q.word.en}</div><div class="hint">選出正確中文字義</div></div><div id="optWrap"></div><div id="qFeedback"></div>`;
+    }else{
+      const hint=t.type==="audio2zh"?"選出正確中文":t.type==="audio2en"?"選出正確英文":"選出正確音標";
+      area.innerHTML=`<div class="q-prompt"><button class="audio-btn" id="audioBtn">🔊</button><div class="hint">點擊播放發音，${hint}</div></div><button class="replay" id="replayBtn">🔁 再聽一次</button><div id="optWrap"></div><div id="qFeedback"></div>`;
+      const play=()=>playAudio(q.word.en);$("audioBtn").onclick=play;$("replayBtn").onclick=play;setTimeout(play,400);
+    }
+    renderTextOptions($("optWrap"),q.options,mono);
+    nextBtn.textContent=nextLabel();nextBtn.disabled=true; /* 選了才亮 */
+  }
+}
+function playAudio(en){const b=$("audioBtn");if(b)b.classList.add("playing");const u=speak(en);if(u&&b)u.onend=()=>b.classList.remove("playing");if(b)setTimeout(()=>b.classList.remove("playing"),1800);}
+
+/* 文字選項：點選＝作答並立即顯示對錯，之後按「下一題」 */
+function renderTextOptions(area,options,mono){
+  const wrap=document.createElement("div");wrap.className="options";const keys=["A","B","C","D"];
+  options.forEach((opt,idx)=>{
+    const b=document.createElement("button");b.className="opt"+(mono?" mono":"");b.dataset.val=opt;
+    b.innerHTML=`<span class="key">${keys[idx]}</span><span class="otext">${opt}</span>`;
+    b.onclick=()=>{if(state.checked)return;state.selected=opt;state.checked=true;revealChoices(false);$("btnNext").disabled=false;};
+    wrap.appendChild(b);
+  });
+  area.appendChild(wrap);
+}
+/* 發音選項：點按播放＋選取（可反覆比較），按「確認作答」才顯示對錯 */
+function renderAudioOptions(area,enList){
+  const wrap=document.createElement("div");wrap.className="options";const keys=["A","B","C","D"];
+  enList.forEach((en,idx)=>{
+    const b=document.createElement("button");b.className="opt audio-opt";b.dataset.val=en;
+    b.innerHTML=`<span class="key">${keys[idx]}</span><span class="playico">🔊</span><span class="lbl">點按播放選項 ${keys[idx]}</span>`;
+    b.onclick=()=>{if(state.checked)return;wrap.querySelectorAll(".opt").forEach(o=>o.classList.remove("selected"));b.classList.add("selected");state.selected=en;speak(en);};
+    wrap.appendChild(b);
+  });
+  area.appendChild(wrap);
+}
+
+/* 揭曉選擇題答案 */
+function revealChoices(isAudio){
+  const q=state.questions[state.index];
+  document.querySelectorAll("#qArea .opt").forEach(el=>{
+    el.style.pointerEvents="none";const v=el.dataset.val;
+    if(isAudio){const l=el.querySelector(".lbl");if(l)l.textContent=v;}
+    if(v===q.correct){el.classList.add("correct");el.insertAdjacentHTML("beforeend",'<span class="mark">✓</span>');}
+    else if(v===state.selected){el.classList.add("wrong");el.insertAdjacentHTML("beforeend",'<span class="mark">✗</span>');}
+  });
+  fillFeedback();
+}
+function revealTyped(){const box=$("spellBox");if(box)box.readOnly=true;fillFeedback();}
+function fillFeedback(){
+  const q=state.questions[state.index];let isC,corr;
+  if(q.type==="spell"){isC=(state.selected||"")===q.word.en.toLowerCase().trim();corr=q.word.en;}
+  else{isC=(state.selected===q.correct);corr=q.correct;}
+  const fb=$("qFeedback");if(!fb)return;
+  fb.className="feedback "+(isC?"ok":"no");
+  fb.textContent=isC?"✓ 答對了！":("✗ 正確答案："+corr);
+}
+
+/* 主按鈕：先確認（顯示答案），再前進 */
+$("btnNext").onclick=()=>{
+  const t=state.currentTest;const needConfirm=(t.type==="spell"||t.type==="zh2audio"||t.type==="en2audio");
+  if(needConfirm && !state.checked){
+    state.checked=true;
+    if(t.type==="spell")revealTyped();else revealChoices(true);
+    $("btnNext").textContent=nextLabel();
+    return;
+  }
+  goNext();
+};
+function recordAnswer(q,given){
+  const g=(given===""||given==null)?null:given;let ok;
+  if(q.type==="spell")ok=(g||"")===q.word.en.toLowerCase().trim();else ok=(g===q.correct);
+  state.answers.push({zh:q.word.zh,en:q.word.en,ph:q.word.ph,type:q.type,
+    correctAnswer:q.type==="spell"?q.word.en:q.correct,given:g==null?"（未作答）":g,isCorrect:ok});
+}
+function goNext(){recordAnswer(state.questions[state.index],state.selected);state.index++;if(state.index>=QPT)finishExam();else renderQuestion();}
+function submitRemaining(){recordAnswer(state.questions[state.index],state.selected);state.index++;while(state.index<QPT){recordAnswer(state.questions[state.index],null);state.index++;}finishExam();}
+
+/* 結束 + 存檔 */
+async function finishExam(){
+  clearInterval(state.timer);disableAntiCheat();
+  try{if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e){}
+  const correct=state.answers.filter(a=>a.isCorrect).length;
+  const wrong=QPT-correct,score=Math.round(correct/QPT*100),passed=score>=PASS;
+  const now=new Date();
+  const rec={id:"r"+Date.now()+Math.floor(Math.random()*1000),name:state.student,className:state.className||"未分班",
+    testId:state.currentTest.id,testName:state.currentTest.name,correct,score,passed,violations:state.violations,
+    date:now.toISOString(),dateStr:now.toLocaleString("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})};
+  await sSet("pvqc_result_"+rec.id,rec);
+  renderResult({correct,wrong,score,passed});show("screen-result");
+}
+function renderResult({correct,wrong,score,passed}){
+  $("resScore").textContent=score;$("resCorrect").textContent=correct;$("resWrong").textContent=wrong;$("resViol").textContent=state.violations;
+  const ring=$("ringProg"),C=452;ring.style.stroke=passed?"var(--ok)":"var(--bad)";ring.style.strokeDashoffset=C;
+  setTimeout(()=>{ring.style.transition="stroke-dashoffset 1s ease";ring.style.strokeDashoffset=C-(C*score/100);},100);
+  const v=$("resVerdict"),vs=$("resVerdictSub");
+  if(passed){v.textContent="✓ 通過測驗";v.className="verdict pass";vs.textContent=`恭喜！本測驗達到及格標準（${PASS} 分）`;}
+  else{v.textContent="✗ 未達標準";v.className="verdict fail";vs.textContent=`未達及格標準（需 ${PASS} 分），可再次挑戰`;}
+  const list=$("reviewList");list.innerHTML="";
+  state.answers.forEach((a,idx)=>{
+    const el=document.createElement("div");el.className="rev "+(a.isCorrect?"ok":"no");
+    const phTxt=a.ph?` <span style="font-weight:600;color:var(--muted)">${a.ph}</span>`:"";
+    let ans=a.isCorrect?`正解：<span class="good">${a.correctAnswer}</span>`:`你的答案：<span class="bad">${a.given}</span>　正解：<span class="good">${a.correctAnswer}</span>`;
+    el.innerHTML=`<div class="rmark">${a.isCorrect?"✓":"✗"}</div><div><div class="rq">${idx+1}. ${a.zh}（${a.en}）${phTxt}</div><div class="ra">${ans}</div></div>`;
+    list.appendChild(el);
+  });
+}
+
+/* 防作弊 */
+function onHidden(){if(state.role!=="student"||!$("screen-test").classList.contains("active"))return;state.violations=(state.violations||0)+1;$("cheatCount").textContent=state.violations;$("cheatOverlay").classList.add("show");if(state.violations>=MAXV){$("cheatOverlay").classList.remove("show");toast("違規已達 3 次，自動繳交");submitRemaining();}}
+function visHandler(){if(document.hidden)onHidden();}
+function blurHandler(){if(state.role==="student"&&$("screen-test").classList.contains("active"))onHidden();}
+function preventCtx(e){if($("screen-test").classList.contains("active"))e.preventDefault();}
+function enableAntiCheat(){document.addEventListener("visibilitychange",visHandler);window.addEventListener("blur",blurHandler);document.addEventListener("contextmenu",preventCtx);}
+function disableAntiCheat(){document.removeEventListener("visibilitychange",visHandler);window.removeEventListener("blur",blurHandler);document.removeEventListener("contextmenu",preventCtx);$("cheatOverlay").classList.remove("show");}
+$("btnResume").onclick=()=>$("cheatOverlay").classList.remove("show");
+
+/* 老師後台 */
+let teacherData=[],fTest=0,fClass="全部";
+async function loadTeacher(){
+  teacherData=await sList("pvqc_result_");teacherData.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const students=new Set(teacherData.map(r=>r.className+"／"+r.name)),pass=teacherData.filter(r=>r.passed).length;
+  $("tTotal").textContent=teacherData.length;$("tStudents").textContent=students.size;$("tPassRate").textContent=teacherData.length?Math.round(pass/teacherData.length*100)+"%":"0%";
+  const classes=["全部",...Array.from(new Set(teacherData.map(r=>r.className||"未分班")))];
+  const cf=$("classFilter");cf.innerHTML="";classes.forEach(c=>{const el=document.createElement("div");el.className="chip"+(fClass===c?" on":"");el.textContent=c;el.onclick=()=>{fClass=c;loadTeacher();};cf.appendChild(el);});
+  const tf=$("testFilter");tf.innerHTML="";[{id:0,name:"全部"}].concat(TESTS.map(t=>({id:t.id,name:t.name}))).forEach(c=>{const el=document.createElement("div");el.className="chip"+(fTest===c.id?" on":"");el.textContent=c.name;el.onclick=()=>{fTest=c.id;loadTeacher();};tf.appendChild(el);});
+  renderGrades();
+}
+function renderGrades(){
+  const list=$("gradeList");list.innerHTML="";
+  let data=teacherData.filter(r=>(fTest===0||r.testId===fTest)&&(fClass==="全部"||(r.className||"未分班")===fClass));
+  if(!data.length){list.innerHTML=`<div class="empty"><div class="ei">📋</div>目前沒有符合條件的成績<br>學生完成測驗後會顯示於此</div>`;return;}
+  data.forEach(r=>{
+    const el=document.createElement("div");el.className="grow";
+    el.innerHTML=`<div class="grow-top"><div><div class="name">${r.name}</div><div class="test">${r.testName}</div></div><div class="score ${r.passed?"pass":"fail"}">${r.score}<span style="font-size:12px">分</span></div></div>
+      <div class="grow-meta"><span class="tag cls">${r.className||"未分班"}</span><span class="tag">${r.dateStr}</span><span class="tag">答對 ${r.correct}/${QPT}</span><span class="tag ${r.passed?"":"warn"}">${r.passed?"✓ 通過":"✗ 未達標"}</span>${r.violations>0?`<span class="tag warn">⚠ 違規 ${r.violations} 次</span>`:''}</div>`;
+    list.appendChild(el);
+  });
+}
+$("btnRefresh").onclick=()=>{toast("已更新");loadTeacher();};
+$("btnClearAll").onclick=async()=>{const ok=await askConfirm("確定要清除「所有學生」的成績紀錄嗎？此動作無法復原。","清除所有成績");if(!ok)return;for(const r of teacherData){await sDelete("pvqc_result_"+r.id);}toast("已清除所有紀錄");fTest=0;fClass="全部";loadTeacher();};
+document.addEventListener("gesturestart",e=>e.preventDefault());
+</script>
+</body>
+</html>
